@@ -1,0 +1,9 @@
+{
+  "author": "Vector",
+  "version": "1.0.0",
+  "description": "把 Python 侧日志按级别同步到游戏聊天（engine.message）",
+  "limit_launcher": null,
+  "pre-plugins": {},
+  "plugin-type": "classic",
+  "plugin-id": "日志转发到游戏"
+}

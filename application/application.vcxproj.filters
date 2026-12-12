@@ -1,0 +1,1748 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{fe7a2cec-df3a-4c79-9449-7736101858f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Core">
+      <UniqueIdentifier>{6f4d099c-0f2b-4208-9d5f-834da25b2b31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Manager">
+      <UniqueIdentifier>{01a2a224-667b-4850-a981-b2b38dd58d66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Manager\Common">
+      <UniqueIdentifier>{3664aeac-209d-48d9-84aa-fe4bc72a63b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\NBT">
+      <UniqueIdentifier>{8b44bb8c-27ef-4f90-9041-c70f578b5fc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\NtUniSdk">
+      <UniqueIdentifier>{5f5d4819-bd33-45fe-9dc6-d622a78fab4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Packets">
+      <UniqueIdentifier>{b331a730-7b3e-4bdd-9121-3cd871ccc3e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Python">
+      <UniqueIdentifier>{aeedbb58-bd35-4b8a-a499-c7f25983cf34}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\PythonAPI">
+      <UniqueIdentifier>{64d7ca7b-5228-4b37-aca1-d8b90520251c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\PythonRuntimeSysEngine">
+      <UniqueIdentifier>{48e90cc5-08f9-4e12-815b-fa83b638a2fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\PythonRuntimeSysEngine\MCPVMFileSystem">
+      <UniqueIdentifier>{3d6c3376-fd33-4547-9de6-4a1529dd874d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Utils">
+      <UniqueIdentifier>{c77b71f8-bb7a-4fc3-9e6f-c82678bffa94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Utils\Network">
+      <UniqueIdentifier>{aca83475-f997-4f66-8d98-358dfbb07899}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\packet">
+      <UniqueIdentifier>{72ad1ae0-dd21-4943-870b-206ee51345d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\packet\packets">
+      <UniqueIdentifier>{1196349a-9606-47d4-bfd2-8c9187e5499e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\platform">
+      <UniqueIdentifier>{f975a987-3086-4e19-b6f4-4c96eb445f85}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\根Shim">
+      <UniqueIdentifier>{5f569f5e-44f3-4c6c-9b70-78e5e2f8831c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件">
+      <UniqueIdentifier>{79297914-89c4-4185-bdc7-eaa604288d9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Core">
+      <UniqueIdentifier>{7973d0ef-d615-4409-866b-055e58393895}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Manager">
+      <UniqueIdentifier>{fac213d5-807b-4269-8f56-5f05565dac45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\NBT">
+      <UniqueIdentifier>{f6657158-53f3-4cd8-9a9b-3869ec9bde32}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Python">
+      <UniqueIdentifier>{280a663c-e2b8-4105-9a5c-8af07e5da429}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\PythonAPI">
+      <UniqueIdentifier>{9cc96022-5ba1-4684-ba48-189cfe643221}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\PythonRuntimeSysEngine">
+      <UniqueIdentifier>{3c6d033d-c084-4b61-a655-2663023b9d8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\PythonRuntimeSysEngine\MCPVMFileSystem">
+      <UniqueIdentifier>{d97f6cca-f8f8-48fa-9576-5b1bf9758c82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Utils">
+      <UniqueIdentifier>{2904622e-5d34-4a33-8b18-6a7e4861a490}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Utils\Network">
+      <UniqueIdentifier>{72cc1e09-fe6f-4fdd-9ac1-b7eb77796871}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="第三方\zlib">
+      <UniqueIdentifier>{cbfae03f-d702-4437-b28d-446d0a0728d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="资源文件">
+      <UniqueIdentifier>{32d1690c-1665-40bb-bda0-049fa817fa68}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Crypto">
+      <UniqueIdentifier>{4720a49f-de47-407b-89ee-795a034e010d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Network">
+      <UniqueIdentifier>{8579a4c7-8ab0-4203-bdc8-84dc71c7e2d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Platform">
+      <UniqueIdentifier>{062ab1ba-baf8-4665-aeee-6067ba0d296f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Network">
+      <UniqueIdentifier>{f506092c-4fc5-4b1f-8d68-ff91cd03a444}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Packets">
+      <UniqueIdentifier>{76d6813e-f42f-47e4-82b6-0ed822833ea5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Packets\SetTime.cpp">
+      <Filter>头文件\packet</Filter>
+    </ClCompile>
+    <ClCompile Include="application.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\CallbackManager.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\ClientInstance.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\ConfigLoader.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\LocalPlayer.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Logger.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\LoginAuth.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\LoginSession.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\MCPFileSystem.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine\MCPVMFileSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\CrashGuard.cpp">
+      <Filter>源文件\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GameStartup.cpp">
+      <Filter>源文件\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\HostMain.cpp">
+      <Filter>源文件\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\McpPacker.cpp">
+      <Filter>源文件\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\PluginManager.cpp">
+      <Filter>源文件\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\MinecraftClientDataUtils.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\MPayDelegate.cpp">
+      <Filter>头文件\NtUniSdk</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\MPayWrapper.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\McpRpcHandler.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\NeoLib.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\NtUniSdkBase.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\OnlineReport.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\SkinConverter.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\StartupParams.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\StringSplitUtils.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\StructureRequestManager.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\VectorConsole.cpp">
+      <Filter>源文件\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\VectorUI.cpp">
+      <Filter>源文件\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\AES_CTR.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\aes_ecb_wrapper.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\AES_GCM.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\Base64Cpp.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\BinaryReader.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\BinaryWriter.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\chacha_wrapper.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\ChaChaX.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\EasyUtils.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\ECC.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\ECDSA.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\utility.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\WindowsEncodingConverter.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\ZlibCompress.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Crypto\ZlibStreamCompressor.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\adler32.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\compress.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\crc32.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\deflate.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\infback.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\inffast.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\inflate.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\inftrees.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\trees.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\uncompr.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="include\zlib-1.3.1\zutil.c">
+      <Filter>第三方\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="NBT\NbtIo.cpp">
+      <Filter>源文件\NBT</Filter>
+    </ClCompile>
+    <ClCompile Include="NBT\Tag.cpp">
+      <Filter>源文件\NBT</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\ConnectInstance.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\TanLobby.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\TanBridgeTarget.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\TanHostConfig.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\TanHostRuntime.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\TanHostServer.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\TanRoom.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\TanApi.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\httplib.cc">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\NetherNetConnectInstance.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\LinkStats.cpp">
+      <Filter>源文件\Utils\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\ServerPacketTrace.cpp">
+      <Filter>源文件\Utils\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\raknet_wrapper.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\SocketCallback.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\web_rtc_python_wrapper.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\websocket_wrapper.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\WebSocketClient.cpp">
+      <Filter>源文件\Utils\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\WebSocketVirtualWrapper.cpp">
+      <Filter>源文件\Utils\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\LinuxWebSocketClient.cpp">
+      <Filter>源文件\Utils\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\AddPlayer.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\AvailableCommands.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\BlockActorData.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\BlockDataStore.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\BlockNbtBuilder.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\ChangeDimension.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\ChunkRadiusUpdated.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\ClientCacheStatus.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\ClientToServerHandshake.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\CommandBlockUpdate.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\CommandOutput.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\CommandRequest.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\Disconnect.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\EntityStateStore.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\LecternUpdate.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\LoginPacket.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\MobEffect.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\MovePlayer.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\NeteaseJson.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\NetworkSettings.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\PacketBase.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\pkt_module.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\PlayerAction.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\PlayerAuthInput.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\PlayerList.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\PlayerToggleCrafterSlotRequest.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\PlayStatus.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\PyRpc.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\RefreshEntitlements.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\RemoveActor.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\RequestAbility.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\RequestChunkRadius.cpp">
+      <Filter>源文件\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\RequestNetworkSettings.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\ResourcePackClientResponse.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\ResourcePacksInfo.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\Respawn.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\ServerboundLoadingScreen.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\ServerToClientHandshake.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\SetActorData.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\SettingsCommand.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\StartGame.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\StructureBlockUpdate.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\StructureTemplateDataRequest.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\StructureTemplateDataResponse.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\SubChunkClient.cpp">
+      <Filter>源文件\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\Text.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\TickSync.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\UpdateAttributes.cpp">
+      <Filter>头文件\packet\packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\ClientInstancePythonWrapper.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\engine.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\engine_container.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\engine_movement.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\engine_wrapper.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\fopmodule.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\mod_log.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_json_bridge.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_neolib.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_prism.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_prism_game.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_tooldelta.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_tooldelta_frame.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_tooldelta_game_utils.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_tooldelta_native.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_tooldelta_shared.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\PyEventHandler.cpp">
+      <Filter>源文件\Utils\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\PyHttpLibWrapper.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\PythonEasyUtilsWrapper.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\PythonToolsWrapper.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\python_compat_bundle.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\PythonRuntime.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\PythonUtils.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\PythonWrapperCallback.cpp">
+      <Filter>源文件\Utils\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\setting.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\TanGame.cpp">
+      <Filter>源文件\PythonRuntimeSysEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="PythonAPI\ErrorPython.cpp">
+      <Filter>源文件\PythonAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="PythonAPI\GameStatePython.cpp">
+      <Filter>源文件\PythonAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="PythonAPI\NbtPython.cpp">
+      <Filter>源文件\PythonAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="PythonAPI\PacketPython.cpp">
+      <Filter>源文件\PythonAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="PythonAPI\StructuredProtocol.cpp">
+      <Filter>源文件\PythonAPI</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AddPlayer.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="AES_CTR.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="BlockNbtBuilder.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ClientStatePackets.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\PacketCompression.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="ActorDataStore.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="EntityMetadata.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SetActorData.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="InventoryTransaction.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="NetworkNbtReader.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PacketCompression.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\InventoryTransaction.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PlayerAction.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerAction.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SubChunkCodec.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="aes_ecb_wrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="AES_GCM.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="AvailableCommands.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Base64Cpp.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="BinaryReader.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="BinaryWriter.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="BlockActorData.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="BlockDataStore.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="BlockRegistry.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="CallbackManager.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="chacha_wrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ChaChaX.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ChangeDimension.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ChunkRadiusUpdated.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ClientCacheStatus.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ClientInstance.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ClientInstancePythonWrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ClientToServerHandshake.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="CommandBlockUpdate.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="CommandOutput.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="CommandRequest.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ConfigLoader.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ConnectInstance.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ContainerOpen.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\CallbackManager.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\ClientInstance.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\ConfigLoader.h">
+      <Filter>头文件\Manager\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\FileUtils.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\ida_macros.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\LocalPlayer.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Logger.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\LoginAuth.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\LoginSession.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\MCPFileSystem.h">
+      <Filter>头文件\PythonRuntimeSysEngine\MCPVMFileSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\GameStartup.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\GilGuard.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\CrashGuard.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\ImplSwitch.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\LogLevelLogic.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\LogSanitize.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\EventPresenceLogic.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\HostMain.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\McpPacker.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\PluginManager.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\MCPHash.h">
+      <Filter>头文件\PythonRuntimeSysEngine\MCPVMFileSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\MinecraftClientDataUtils.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\MPayDelegate.h">
+      <Filter>头文件\NtUniSdk</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\MPayWrapper.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\McpRpcHandler.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\McpRpcLogic.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\MsgPackCompat.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\NeoLib.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\NtUniSdkBase.h">
+      <Filter>头文件\NtUniSdk</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\OnlineReport.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\SkinConverter.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\StartupParams.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\stb_image.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\stb_image_write.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\StringSplitUtils.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\StructureRequestManager.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\sysdep.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\VectorConsole.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\VectorUI.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\AES_CTR.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\aes_ecb_wrapper.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\AES_GCM.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\Base64Cpp.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\BinaryReader.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\BinaryWriter.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\chacha_wrapper.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\ChaChaX.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\EasyUtils.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\ECC.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\ECDSA.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\EndianUtils.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\Sha256Utils.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\utility.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\WindowsEncodingConverter.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\RC4.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\Rotor.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\ZlibCompress.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\ZlibStreamCompressor.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="ctypes.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Disconnect.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="EasyUtils.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ECC.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ECDSA.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="engine.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="engine_wrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="EntityStateStore.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ErrorPython.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="EventWorkerPool.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="FileUtils.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="fopmodule.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="httplib.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ida_macros.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="InventoryContent.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemStackRequest.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemStackResponse.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="LecternUpdate.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="LocalPlayer.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="LoginAuth.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="LoginPacket.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="LoginSession.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="MCPFileSystem.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="MCPHash.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="MinecraftClientDataUtils.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="MobEffect.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="mod_log.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="MovePlayer.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="MPayDelegate.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="MPayWrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="MsgPackCompat.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="HostMain.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="CrashGuard.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ImplSwitch.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="LogLevelLogic.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="EventPresenceLogic.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="NBT\NbtIo.h">
+      <Filter>头文件\NBT</Filter>
+    </ClInclude>
+    <ClInclude Include="NBT\Tag.h">
+      <Filter>头文件\NBT</Filter>
+    </ClInclude>
+    <ClInclude Include="NbtIo.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="NbtPython.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="NeoLib.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="NeteaseJson.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="NetherNetConnectInstance.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\ConnectInstance.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanLobby.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanBridgeTarget.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanHostConfig.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanHostRuntime.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanHostServer.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanHostUtil.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanRoom.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanApi.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\httplib.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\NetherNetConnectInstance.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\LinkStats.h">
+      <Filter>头文件\Utils\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\ServerPacketTrace.h">
+      <Filter>头文件\Utils\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\raknet_wrapper.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\socket_static.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\SocketCallback.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\web_rtc_python_wrapper.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\websocket_wrapper.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\WebSocketClient.h">
+      <Filter>头文件\Utils\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\WebSocketVirtualWrapper.h">
+      <Filter>头文件\Utils\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="NetworkChunkPublisherUpdate.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="LinkStats.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ServerPacketTrace.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="NetworkSettings.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="NtUniSdkBase.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PacketBase.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PacketBuffer.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PacketCommon.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerToggleCrafterSlotRequest.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\AddPlayer.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\AddPlayerTail.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\AvailableCommands.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\BlockActorData.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\BlockDataStore.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\BlockNbtBuilder.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\BlockRegistry.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ChangeDimension.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ChunkRadiusUpdated.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ClientCacheStatus.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ClientStatePackets.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ClientToServerHandshake.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\CommandBlockUpdate.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\CommandOutput.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\CommandRequest.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="ContainerClose.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ContainerClose.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ContainerOpen.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\Disconnect.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\EntityMetadata.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\EntityStateStore.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\InventoryContent.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="InventorySlot.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\InventorySlot.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="InventoryTransactionNormal.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\InventoryTransactionNormal.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ItemStackRequest.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ItemStackResponse.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\LecternUpdate.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\LoginPacket.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\MobEffect.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\MobEquipment.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\MovePlayer.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\NeteaseJson.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\NetworkChunkPublisherUpdate.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\NetworkNbtReader.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\NetworkSettings.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PacketBase.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PacketBuffer.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PacketCommon.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ProtocolWrite.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SubChunkCodec.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\pkt_module.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PlayerHotBar.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PlayerAuthInput.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PlayerList.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PlayerListPacket.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PlayerToggleCrafterSlotRequest.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PlayStatus.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ProtocolRead.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PyRpc.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\RefreshEntitlements.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\RemoveActor.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\RequestAbility.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\RequestChunkRadius.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\RequestNetworkSettings.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ResourcePackClientResponse.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ResourcePacksInfo.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\Respawn.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ServerboundLoadingScreen.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ActorDataStore.h">
+      <Filter>头文件\packet\packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\ServerToClientHandshake.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SetActorData.h">
+      <Filter>头文件\packet\packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SetCommandsEnabled.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SetDifficulty.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SetLocalPlayerAsInitialised.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SetPlayerGameType.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SetSpawnPosition.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SetTime.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SettingsCommand.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\StartGame.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\StructureBlockUpdate.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\StructureSettings.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\StructureTemplateDataRequest.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\StructureTemplateDataResponse.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\SubChunkClient.h">
+      <Filter>头文件\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\Text.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\TickSync.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\UpdateAbilities.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\UpdateAttributes.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="UpdateBlock.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\UpdateBlock.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\UpdateSubChunkBlocks.h">
+      <Filter>头文件\packet</Filter>
+    </ClInclude>
+    <ClInclude Include="pkt_module.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\PlatformCompat.h">
+      <Filter>头文件\platform</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\PlatformThread.h">
+      <Filter>头文件\platform</Filter>
+    </ClInclude>
+    <ClInclude Include="PlatformCompat.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerHotBar.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerAuthInput.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerList.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerListPacket.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayStatus.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ProtocolRead.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Py3Compat.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="py_json_bridge.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="py_neolib.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="py_prism.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="py_tooldelta.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="py_tooldelta_ai_resp.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="py_tooldelta_shared.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PyEventHandler.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PyHttpLibWrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PyRpc.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\ClientInstancePythonWrapper.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\ctypes.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\engine.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\engine_internal.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\engine_wrapper.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\EventWorkerPool.h">
+      <Filter>头文件\Utils\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\TimeoutWatchService.h">
+      <Filter>头文件\Utils\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\fopmodule.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\mod_log.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\Py3Compat.h">
+      <Filter>头文件\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\py_json_bridge.h">
+      <Filter>头文件\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\py_neolib.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\py_prism.h">
+      <Filter>头文件\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\py_tooldelta.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\py_tooldelta_ai_resp.h">
+      <Filter>头文件\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\py_tooldelta_shared.h">
+      <Filter>头文件\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\PyEventHandler.h">
+      <Filter>头文件\Utils\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\PyHttpLibWrapper.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="PyProtocolReplay.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\PyProtocolReplay.h">
+      <Filter>头文件\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\PythonEasyUtilsWrapper.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\PythonRuntime.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\PythonUtils.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\PythonWrapperCallback.h">
+      <Filter>头文件\Utils\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\setting.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\TanGame.h">
+      <Filter>头文件\PythonRuntimeSysEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="PythonApi.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PythonAPI\ErrorPython.h">
+      <Filter>头文件\PythonAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="PythonAPI\NbtPython.h">
+      <Filter>头文件\PythonAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="PythonAPI\PythonApi.h">
+      <Filter>头文件\PythonAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="PythonAPI\StructuredProtocol.h">
+      <Filter>头文件\PythonAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="PythonEasyUtilsWrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PythonRuntime.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PythonUtils.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="PythonWrapperCallback.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="raknet_wrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="RC4.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Rotor.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="RefreshEntitlements.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="RemoveActor.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="RequestAbility.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="RequestChunkRadius.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="RequestNetworkSettings.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourcePackClientResponse.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourcePacksInfo.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Respawn.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ServerboundLoadingScreen.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ServerToClientHandshake.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SetCommandsEnabled.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SetDifficulty.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SetLocalPlayerAsInitialised.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SetPlayerGameType.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SetSpawnPosition.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SetTime.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="setting.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SettingsCommand.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Sha256Utils.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SkinConverter.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="socket_static.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SocketCallback.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="StartGame.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="StartupParams.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="stb_image.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="stb_image_write.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="StringSplitUtils.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureBlockUpdate.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSettings.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureRequestManager.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureTemplateDataRequest.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureTemplateDataResponse.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="StructuredProtocol.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="SubChunkClient.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="sysdep.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Tag.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="TanGame.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="Text.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="TickSync.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="UpdateAbilities.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="UpdateAttributes.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="utility.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="VectorConsole.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="VectorUI.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="web_rtc_python_wrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="websocket_wrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="WebSocketClient.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="WebSocketVirtualWrapper.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowsEncodingConverter.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ZlibCompress.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+    <ClInclude Include="ZlibStreamCompressor.h">
+      <Filter>头文件\根Shim</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Program.rc">
+      <Filter>资源文件</Filter>
+    </ResourceCompile>
+    <ClCompile Include="Network\TanHost.cpp">
+      <Filter>源文件\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\TanHostControl.cpp">
+      <Filter>源文件\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\TanHostSessionCodec.cpp">
+      <Filter>源文件\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\CmdRelayText.cpp">
+      <Filter>源文件\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\py_cbrelay.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\PacketViolationWarning.cpp">
+      <Filter>源文件\Packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Packets\Transfer.cpp">
+      <Filter>源文件\Packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\engine_command.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="Python\engine_query.cpp">
+      <Filter>源文件\Python</Filter>
+    </ClCompile>
+    <ClInclude Include="Core\RpcSend.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\TimeUtils.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanHost.h">
+      <Filter>头文件\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanHostControl.h">
+      <Filter>头文件\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanHostGuest.h">
+      <Filter>头文件\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanHostSessionCodec.h">
+      <Filter>头文件\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanCodec.h">
+      <Filter>头文件\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\Transfer.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\engine_module_parts.h">
+      <Filter>头文件\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\CmdRelayText.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\PathUtf8.h">
+      <Filter>头文件\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\TanPeer.h">
+      <Filter>头文件\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Packets\PacketViolationWarning.h">
+      <Filter>头文件\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Python\py_cbrelay.h">
+      <Filter>头文件\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\BitRotate.h">
+      <Filter>头文件\Crypto</Filter>
+    </ClInclude>
+    <ClInclude Include="Crypto\VarInt.h">
+      <Filter>头文件\Crypto</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\PlatformCompat.h">
+      <Filter>头文件\Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\PlatformThread.h">
+      <Filter>头文件\Platform</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

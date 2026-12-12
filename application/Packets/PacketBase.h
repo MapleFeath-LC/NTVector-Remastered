@@ -1,0 +1,371 @@
+#pragma once
+// 数据包 ID 宏定义
+// https://prismarinejs.github.io/minecraft-data/protocol/bedrock/1.21.42/#Action
+#include <vector>
+#include <string>
+#include <cstdint>   // uint32_t（ID() 的返回类型）
+#include "BinaryWriter.h"
+#include "BinaryReader.h"
+
+
+#define RakNetID 0xfe
+
+#define IDLogin 1                  // 客户端登录（本地）(发送chain交换密钥)
+#define IDPlayStatus 2             // 玩家状态
+#define IDServerToClientHandshake 3 // 服务端到客户端握手(携带服务器公钥和salt(值))
+#define IDClientToServerHandshake 4 // 客户端到服务端握手(空值数据包)
+#define IDDisconnect 5             // 断开连接
+#define IDResourcePacksInfo 6      // 资源包信息（非常用）
+#define IDResourcePackStack 7      // 资源包堆叠（非常用）
+#define IDResourcePackClientResponse 8 // 资源包客户端响应（非常用）
+#define IDText 9                   // 文本消息
+#define IDSetTime 10               // 更新客户端时间（服务端 -> 客户端）
+#define IDStartGame 11             // 开始游戏
+#define IDAddPlayer 12             // 添加玩家实体
+#define IDAddActor 13              // 添加实体
+#define IDRemoveActor 14           // 添加实体
+#define IDAddItemActor 15          // 添加物品实体
+#define IDTakeItemActor 17         // 捡起物品实体（动画）
+#define IDMoveActorAbsolute 18     // 移动实体到绝对位置
+#define IDMovePlayer 19            // 玩家移动（服务端 <-> 客户端）
+#define IDPassengerJump 20         // 乘骑跳跃（客户端 -> 服务端）
+#define IDUpdateBlock 21           // 更新方块（单方块修改）
+#define IDAddPainting 22           // 添加绘画实体
+#define IDTickSync 23              // 同步Tick（服务端 <-> 客户端）
+#define IDLevelSoundEventV1 24     // ???
+#define IDLevelEvent 25            // 世界事件（服务端 -> 客户端）
+#define IDBlockEvent 26            // 方块事件（服务端 -> 客户端）[打开箱子./././...]
+#define IDActorEvent 27            // 实体事件（服务端 -> 客户端）[狼抖干自己./././...]
+#define IDMobEffect 28             // 生物效果（服务端 -> 客户端）
+#define IDUpdateAttributes 29      // 更新实体属性（服务端 -> 客户端）[移动速度./健康状况./...]
+#define IDInventoryTransaction 30  // 物品交易（服务端 <- 客户端）
+#define IDMobEquipment 31          // 实体物品持有（服务端 <-> 客户端）[僵尸手持石剑././...]
+#define IDMobArmourEquipment 32    // 装备穿戴（服务端 -> 客户端）[玩家./僵尸./其他实体./...]
+#define IDInteract 33              // 实体交互（弃用）
+#define IDBlockPickRequest 34      // 拾取物品请求（客户端 -> 服务端）
+#define IDActorPickRequest 35      // 拾取实体请求（客户端 -> 服务端）
+#define IDPlayerAction 36          // 玩家行为（客户端 -> 服务端）
+#define IDHurtArmour 38            // 盔甲损害（服务端 -> 客户端）
+#define IDSetActorData 39          // 实体元数据（服务端 -> 客户端）[实体是否着火././...]
+#define IDSetActorMotion 40        // 设置客户端速度（服务端 -> 客户端）
+#define IDSetActorLink 41          // 设置实体乘骑（服务端 -> 客户端）
+#define IDSetHealth 42             // 设置玩家血量（服务端 -> 客户端）
+#define IDSetSpawnPosition 43      // 设置玩家出生点位置（服务端 -> 客户端）
+#define IDAnimate 44               // 动画效果（服务端 -> 客户端）
+#define IDRespawn 45               // 重生（服务端 <-> 客户端）
+#define IDContainerOpen 46         // 打开容器（服务端 -> 客户端）
+#define IDContainerClose 47        // 关闭容器（服务端 -> 客户端）
+#define IDPlayerHotBar 48          // 玩家快捷栏槽位（服务端 -> 客户端）
+#define IDInventoryContent 49      // 更新玩家背包（服务端 -> 客户端）
+#define IDInventorySlot 50         // 玩家背包单槽位更新（服务端 -> 客户端）
+#define IDContainerSetData 51      // 容器设置数据（服务端 -> 客户端）
+#define IDCraftingData 52          // 合成数据（服务端 -> 客户端）
+#define IDCraftingEvent 53         // 合成事件（客户端 -> 服务端）
+#define IDGUIDataPickItem 54       // GUI数据拾取物品（客户端 -> 服务端）
+#define IDAdventureSettings 55     // 冒险设置（服务端 -> 客户端）
+#define IDBlockActorData 56        // 方块实体数据（服务端 -> 客户端）
+#define IDPlayerInput 57           // 玩家输入（客户端 -> 服务端）
+#define IDLevelChunk 58            // 区块数据（服务端 -> 客户端）
+#define IDSetCommandsEnabled 59    // 设置命令启用（服务端 -> 客户端）
+#define IDSetDifficulty 60         // 设置难度（服务端 -> 客户端）
+#define IDChangeDimension 61       // 改变维度（服务端 -> 客户端）
+#define IDSetPlayerGameType 62     // 设置玩家游戏类型（服务端 -> 客户端）
+#define IDPlayerList 63            // 玩家列表（服务端 -> 客户端）
+#define IDSimpleEvent 64           // 简单事件（服务端 -> 客户端）
+#define IDEvent 65                 // 事件（服务端 -> 客户端）
+#define IDSpawnExperienceOrb 66    // 生成经验球（服务端 -> 客户端）
+#define IDClientBoundMapItemData 67 // 客户端绑定地图物品数据（服务端 -> 客户端）
+#define IDMapInfoRequest 68        // 地图信息请求（客户端 -> 服务端）
+#define IDRequestChunkRadius 69    // 请求区块半径（客户端 -> 服务端）
+#define IDChunkRadiusUpdated 70    // 区块半径更新（服务端 -> 客户端）
+#define IDItemFrameDropItem 71     // 物品展示框掉落物品（服务端 -> 客户端）
+#define IDGameRulesChanged 72      // 游戏规则改变（服务端 -> 客户端）
+#define IDCamera 73                // 相机（服务端 -> 客户端）
+#define IDBossEvent 74             // Boss事件（服务端 -> 客户端）
+#define IDShowCredits 75           // 显示 credits（服务端 -> 客户端）
+#define IDAvailableCommands 76     // 可用命令（服务端 -> 客户端）
+#define IDCommandRequest 77        // 命令请求（客户端 -> 服务端）
+#define IDCommandBlockUpdate 78    // 命令块更新（客户端 -> 服务端）
+#define IDCommandOutput 79         // 命令输出（服务端 -> 客户端）
+#define IDUpdateTrade 80           // 更新交易（服务端 -> 客户端）
+#define IDUpdateEquip 81           // 更新装备（服务端 -> 客户端）
+#define IDResourcePackDataInfo 82  // 资源包数据信息（服务端 -> 客户端）
+#define IDResourcePackChunkData 83 // 资源包块数据（服务端 -> 客户端）
+#define IDResourcePackChunkRequest 84 // 资源包块请求（客户端 -> 服务端）
+#define IDTransfer 85              // 传输（服务端 -> 客户端）
+#define IDPlaySound 86             // 播放声音（服务端 -> 客户端）
+#define IDStopSound 87             // 停止声音（服务端 -> 客户端）
+#define IDSetTitle 88              // 设置标题（服务端 -> 客户端）
+#define IDAddBehaviourTree 89      // 添加行为树（服务端 -> 客户端）
+#define IDStructureBlockUpdate 90  // 结构方块更新（客户端 -> 服务端）
+#define IDShowStoreOffer 91        // 显示商店优惠（服务端 -> 客户端）
+#define IDPurchaseReceipt 92       // 购买收据（客户端 -> 服务端）
+#define IDPlayerSkin 93            // 玩家皮肤（客户端 -> 服务端）
+#define IDSubClientLogin 94        // 子客户端登录（客户端 -> 服务端）
+#define IDAutomationClientConnect 95 // 自动化客户端连接（客户端 -> 服务端）
+#define IDSetLastHurtBy 96         // 设置最后受伤来源（服务端 -> 客户端）
+#define IDBookEdit 97              // 书本编辑（客户端 -> 服务端）
+#define IDNPCRequest 98            // NPC请求（客户端 -> 服务端）
+#define IDPhotoTransfer 99         // 照片传输（客户端 -> 服务端）
+#define IDModalFormRequest 100     // 模态表单请求（服务端 -> 客户端）
+#define IDModalFormResponse 101    // 模态表单响应（客户端 -> 服务端）
+#define IDServerSettingsRequest 102 // 服务器设置请求（客户端 -> 服务端）
+#define IDServerSettingsResponse 103 // 服务器设置响应（服务端 -> 客户端）
+#define IDShowProfile 104          // 显示资料（客户端 -> 服务端）
+#define IDSetDefaultGameType 105   // 设置默认游戏类型（服务端 -> 客户端）
+#define IDRemoveObjective 106      // 移除目标（服务端 -> 客户端）
+#define IDSetDisplayObjective 107  // 设置显示目标（服务端 -> 客户端）
+#define IDSetScore 108             // 设置分数（服务端 -> 客户端）
+#define IDLabTable 109             // 实验室表（服务端 -> 客户端）
+#define IDUpdateBlockSynced 110    // 同步更新方块（服务端 -> 客户端）
+#define IDMoveActorDelta 111       // 移动实体增量（服务端 -> 客户端）
+#define IDSetScoreboardIdentity 112 // 设置计分板身份（服务端 -> 客户端）
+#define IDSetLocalPlayerAsInitialised 113 // 设置本地玩家为已初始化（服务端 -> 客户端）
+#define IDUpdateSoftEnum 114       // 更新软枚举（服务端 -> 客户端）
+#define IDNetworkStackLatency 115  // 网络堆栈延迟（服务端 -> 客户端）
+#define IDScriptCustomEvent 117    // 脚本自定义事件（客户端 -> 服务端）
+#define IDSpawnParticleEffect 118  // 生成粒子效果（服务端 -> 客户端）
+#define IDAvailableActorIdentifiers 119 // 可用实体标识符（服务端 -> 客户端）
+#define IDLevelSoundEventV2 120    // 世界声音事件 V2（服务端 -> 客户端）
+#define IDNetworkChunkPublisherUpdate 121 // 网络区块发布者更新（服务端 -> 客户端）
+#define IDBiomeDefinitionList 122  // 生物群系定义列表（服务端 -> 客户端）
+#define IDLevelSoundEvent 123      // 世界声音事件（服务端 -> 客户端）
+#define IDLevelEventGeneric 124    // 世界事件通用（服务端 -> 客户端）
+#define IDLecternUpdate 125        // 讲台更新（客户端 -> 服务端）
+#define IDAddEntity 127            // 添加实体（服务端 -> 客户端）
+#define IDRemoveEntity 128         // 移除实体（服务端 -> 客户端）
+#define IDClientCacheStatus 129    // 客户端缓存状态（客户端 -> 服务端）
+#define IDOnScreenTextureAnimation 130 // 屏幕纹理动画（服务端 -> 客户端）
+#define IDMapCreateLockedCopy 131  // 地图创建锁定副本（服务端 -> 客户端）
+#define IDStructureTemplateDataRequest 132 // 结构模板数据请求（客户端 -> 服务端）
+#define IDStructureTemplateDataResponse 133 // 结构模板数据响应（服务端 -> 客户端）
+#define IDClientCacheBlobStatus 135 // 客户端缓存块状态（客户端 -> 服务端）
+#define IDClientCacheMissResponse 136 // 客户端缓存未命中响应（服务端 -> 客户端）
+#define IDEducationSettings 137    // 教育设置（服务端 -> 客户端）
+#define IDEmote 138                // 表情（客户端 -> 服务端）
+#define IDMultiPlayerSettings 139  // 多人游戏设置（客户端 -> 服务端）
+#define IDSettingsCommand 140      // 设置命令（客户端 -> 服务端）
+
+// 命令类数据包的线格式长度上限。
+//
+// ★ 服务端有硬上限，超了不是「命令失败」而是「整条连接被断开」★
+//   实测（server_packets.log 16:08 那次）：一条 613 字节的 CommandRequest(77)
+//   发出后，服务端立刻回 PacketViolationWarning(156)
+//   "Server-bound packet too large! Type=77 Size=613"，
+//   紧接着 Disconnect(5) reason=90(bad_packet)。
+//   而长期稳定运行的 tellraw（按 120 字符分条，最坏约 443 字节）从未被拒。
+//   上限取 512，保留 2 字节余量按 510 判定。
+//
+//   代价对比：命令被本地拒投 = 一条命令没执行，插件可重试或降级；
+//             超长发出去 = 机器人被踢下线，要重新登录进服。后者贵得多。
+constexpr size_t kMaxCommandPacketBytes = 510;
+
+// 只限命令类：这三个包的载荷里有玩家/插件可控的自由文本（命令串、NBT 字符串），
+// 是唯一能轻易超限的一类。区块数据、物品栈等包有自己的分片/压缩路径，不在此列。
+inline bool IsCommandClassPacket(uint32_t id) noexcept
+{
+    return id == IDCommandRequest || id == IDCommandBlockUpdate || id == IDSettingsCommand;
+}
+
+// ==================== 可合并（状态类）数据包判定 ====================
+// 事件队列拥塞时，同一 ID 的新包完全取代旧包（只留最新一条），前提是整包就是全局状态
+// 的完整描述 —— 载荷里不能含任何实体/区块/物品/坐标判别键。
+// ⚠ 反例：LevelChunk(58) / CacheMissResponse(136) 每包一个区块，合并出空洞；
+//   SetActorData(39) / MovePlayer(19) / MoveActorDelta(111) 首部是实体唯一 ID；
+//   Text(9) / CommandOutput(79) / ContainerOpen(46) / ModalFormRequest(100) 是独立事件。
+inline bool IsMergeableStatePacket(uint32_t id) noexcept
+{
+    switch (id) {
+    // ---- 纯单值 / 全量快照：新包完全取代旧包，且不含任何序列语义 ----
+    case IDSetDifficulty:              // 60  全局难度（单个 uint32）
+    case IDSetPlayerGameType:          // 62  本玩家游戏模式（单个 zigzag32）
+    case IDChunkRadiusUpdated:         // 70  视距半径（单个 int32）
+    case IDAvailableActorIdentifiers:  // 119 实体标识符注册表（进服一次，全量）
+    case IDBiomeDefinitionList:        // 122 生物群系注册表（进服一次，全量）
+    case IDGameRulesChanged:           // 72  规则表（全量，非增量）
+    // 以下三个宏在本文件里定义于本函数**之后**（:143/:145/:162），故用字面量：
+    case 143:                          // IDNetworkSettings      全局网络参数（连接期一次）
+    case 145:                          // IDCreativeContent      创造物品表（进服一次，全量）
+    case 162:                          // IDItemComponent        物品组件注册表（进服一次，全量）
+        return true;
+    default:
+        return false;
+    }
+}
+
+// ==================== 绝不能按 ID 合并的数据包 ====================
+// 下列包看着像状态类，实际带判别键或序列语义，合并即丢数据：
+//   SetTime(10)            载荷是刻计数，相邻两包的差值就是 TPS 的唯一来源；
+//   SetSpawnPosition(43)   带 SpawnType 判别键（0=世界 / 1=罗盘），合并丢一种；
+//   PlayerList(63)         ActionType 是增量 Add/Remove，合并会让某次增删永久消失；
+//   AvailableCommands(76)  带 Last 分片标志，合并丢分片、命令表不全；
+//   LevelChunk(58) / CacheMissResponse(136)  每包对应不同区块，合并出空洞；
+//   SetActorData(39) / MovePlayer(19) / MoveActorDelta(111)  首部是实体唯一 ID；
+//   Text(9) / CommandOutput(79) / ContainerOpen(46) / ModalFormRequest(100)  独立事件。
+#define IDAnvilDamage 141          // 铁砧损坏（服务端 -> 客户端）
+#define IDCompletedUsingItem 142   // 完成使用物品（客户端 -> 服务端）
+#define IDNetworkSettings 143      // 网络设置（服务端 -> 客户端）
+#define IDPlayerAuthInput 144      // 玩家认证输入（客户端 -> 服务端）
+#define IDCreativeContent 145      // 创造内容（服务端 -> 客户端）
+#define IDPlayerEnchantOptions 146 // 玩家附魔选项（服务端 -> 客户端）
+#define IDItemStackRequest 147     // 物品堆栈请求（客户端 -> 服务端）
+#define IDItemStackResponse 148    // 物品堆栈响应（服务端 -> 客户端）
+#define IDPlayerArmourDamage 149   // 玩家盔甲损坏（服务端 -> 客户端）
+#define IDCodeBuilder 150          // 代码构建器（客户端 -> 服务端）
+#define IDUpdatePlayerGameType 151 // 更新玩家游戏类型（服务端 -> 客户端）
+#define IDEmoteList 152            // 表情列表（服务端 -> 客户端）
+#define IDPositionTrackingDBServerBroadcast 153 // 位置跟踪数据库服务器广播（服务端 -> 客户端）
+#define IDPositionTrackingDBClientRequest 154 // 位置跟踪数据库客户端请求（客户端 -> 服务端）
+#define IDDebugInfo 155            // 调试信息（服务端 -> 客户端）
+#define IDPacketViolationWarning 156 // 数据包违规警告（服务端 -> 客户端）
+#define IDMotionPredictionHints 157 // 运动预测提示（服务端 -> 客户端）
+#define IDAnimateEntity 158        // 动画实体（服务端 -> 客户端）
+#define IDCameraShake 159          // 相机震动（服务端 -> 客户端）
+#define IDPlayerFog 160            // 玩家迷雾（服务端 -> 客户端）
+#define IDCorrectPlayerMovePrediction 161 // 纠正玩家移动预测（服务端 -> 客户端）
+#define IDItemComponent 162        // 物品组件（服务端 -> 客户端）
+#define IDFilterText 163           // 过滤文本（客户端 -> 服务端）
+#define IDClientBoundDebugRenderer 164 // 客户端绑定调试渲染器（服务端 -> 客户端）
+#define IDSyncActorProperty 165    // 同步实体属性（服务端 -> 客户端）
+#define IDAddVolumeEntity 166      // 添加体积实体（服务端 -> 客户端）
+#define IDRemoveVolumeEntity 167   // 移除体积实体（服务端 -> 客户端）
+#define IDSimulationType 168       // 模拟类型（服务端 -> 客户端）
+#define IDNPCDialogue 169          // NPC对话（服务端 -> 客户端）
+#define IDEducationResourceURI 170 // 教育资源URI（服务端 -> 客户端）
+#define IDCreatePhoto 171          // 创建照片（服务端 -> 客户端）
+#define IDUpdateSubChunkBlocks 172 // 更新子区块方块（服务端 -> 客户端）
+#define IDPhotoInfoRequest 173     // 照片信息请求（客户端 -> 服务端）
+#define IDSubChunk 174             // 子区块（服务端 -> 客户端）
+#define IDSubChunkRequest 175      // 子区块请求（客户端 -> 服务端）
+#define IDClientStartItemCooldown 176 // 客户端开始物品冷却（客户端 -> 服务端）
+#define IDScriptMessage 177        // 脚本消息（客户端 -> 服务端）
+#define IDCodeBuilderSource 178    // 代码构建器源（客户端 -> 服务端）
+#define IDTickingAreasLoadStatus 179 // ticking 区域加载状态（服务端 -> 客户端）
+#define IDDimensionData 180        // 维度数据（服务端 -> 客户端）
+#define IDAgentAction 181          // 代理
+#define IDChangeMobProperty 182    // 改变生物属性（服务端 -> 客户端）
+#define IDLessonProgress 183       // 课程进度（客户端 -> 服务端）
+#define IDRequestAbility 184       // 请求能力（客户端 -> 服务端）
+#define IDRequestPermissions 185   // 请求权限（客户端 -> 服务端）
+#define IDToastRequest 186         // 吐司请求（服务端 -> 客户端）
+#define IDUpdateAbilities 187      // 更新能力（服务端 -> 客户端）
+#define IDUpdateAdventureSettings 188 // 更新冒险设置（服务端 -> 客户端）
+#define IDDeathInfo 189            // 死亡信息（服务端 -> 客户端）
+#define IDEditorNetwork 190        // 编辑器网络（服务端 -> 客户端）
+#define IDFeatureRegistry 191      // 特性注册表（服务端 -> 客户端）
+#define IDServerStats 192          // 服务器统计（服务端 -> 客户端）
+#define IDRequestNetworkSettings 193 // 请求网络设置（客户端 -> 服务端）
+#define IDGameTestRequest 194      // 游戏测试请求（客户端 -> 服务端）
+#define IDGameTestResults 195      // 游戏测试结果（服务端 -> 客户端）
+#define IDUpdateClientInputLocks 196 // 更新客户端输入锁（服务端 -> 客户端）
+#define IDClientCheatAbility 197   // 客户端作弊能力（客户端 -> 服务端）
+#define IDCameraPresets 198        // 相机预设（服务端 -> 客户端）
+#define IDUnlockedRecipes 199      // 已解锁配方（服务端 -> 客户端）
+#define IDPyRpc 200                // Python远程过程调用（客户端 -> 服务端）
+#define IDChangeModel 201          // 改变模型（服务端 -> 客户端）
+#define IDStoreBuySucc 202         // 商店购买成功（服务端 -> 客户端）
+#define IDNeteaseJson 203          // 网易 JSON（客户端 -> 服务端）
+#define IDChangeModelTexture 204   // 改变模型纹理（服务端 -> 客户端）
+#define IDChangeModelOffset 205    // 改变模型偏移（服务端 -> 客户端）
+#define IDChangeModelBind 206      // 改变模型绑定（服务端 -> 客户端）
+#define IDHungerAttr 207           // 饥饿属性（服务端 -> 客户端）
+#define IDSetDimensionLocalTime 208 // 设置维度本地时间（服务端 -> 客户端）
+#define IDWithdrawFurnaceXp 209    // 提取熔炉经验（客户端 -> 服务端）
+#define IDSetDimensionLocalWeather 210 // 设置维度本地天气（服务端 -> 客户端）
+#define IDAddiction 223            // 网易防沉迷（客户端 -> 服务端；上游 261028 口径）
+#define IDCombine 224              // 组合（服务端 -> 客户端）
+#define IDVConnection 225          // V 连接（服务端 -> 客户端）
+#define IDTransport 226            // 传输（服务端 -> 客户端）
+#define IDCustomV2 227             // 自定义 V2（服务端 -> 客户端）
+#define IDConfirmSkin 228          // 确认皮肤（服务端 -> 客户端）
+#define IDTransportNoCompress 229  // 无压缩传输（服务端 -> 客户端）
+#define IDMobEffectV2 230          // 生物效果 V2（服务端 -> 客户端）
+#define IDMobBlockActorChanged 231 // 生物方块实体改变（服务端 -> 客户端）
+#define IDChangeActorMotion 232    // 改变实体运动（服务端 -> 客户端）
+#define IDAnimateEmoteEntity 233   // 动画表情实体（服务端 -> 客户端）
+#define IDChangeBiome 234          // 改变生物群系（服务端 -> 客户端；本工程暂无包类）
+#define IDUpdateBiome 235          // 更新生物群系（服务端 -> 客户端；本工程暂无包类）
+#define IDSyncSkin 236             // 同步皮肤（服务端 <-> 客户端；本工程暂无包类）
+#define IDCameraInstruction 300    // 相机指令（服务端 -> 客户端）
+#define IDCompressedBiomeDefinitionList 301 // 压缩生物群系定义列表（服务端 -> 客户端）
+#define IDTrimData 302             // 修剪数据（服务端 -> 客户端）
+#define IDOpenSign 303             // 打开标志（服务端 -> 客户端）
+#define IDAgentAnimation 304       // 代理动画（服务端 -> 客户端）
+#define IDRefreshEntitlements 305   // 刷新权益（客户端 -> 服务端）
+// ⚠ ID 表尾部漂移（1.21.120 实测，双源：tools/minecraft-data_1.21.120_protocol.json 的
+//   mcpe_packet 映射 + flowers-for-machines 的 protocol/packet/id.go）：
+// （完整说明见 _comment_backup 同名文件）
+#define IDPlayerToggleCrafterSlotRequest 306 // 合成器槽位开关（客户端 -> 服务端，M48）
+#define IDSetPlayerInventoryOptions 307      // 设置玩家物品栏选项（客户端 -> 服务端）
+#define IDSetHud 308                         // 设置客户端 HUD（服务端 -> 客户端；暂无包类）
+#define IDAwardAchievement 309               // 设置成就（服务端 -> 客户端；暂无包类）
+#define IDClientBoundCloseForm 310           // 强制关闭模态表单（服务端 -> 客户端；暂无包类）
+#define IDServerboundLoadingScreen 312 // 服务端绑定加载屏幕（客户端 -> 服务端）
+// ── 313–360：合入上游 261028（1.21.130 协议号 898 及后续）新增的包号占位 ──
+//   本工程暂无对应包类，仅作编号对齐；按上游标注的起始协议版本使用，
+//   在 860/1.21.120 下这些编号不会被发送或解析，故对旧版协议无影响。
+#define IDJigsawStructureData 313          // 拼图结构数据（服务端 -> 客户端）
+#define IDCurrentStructureFeature 314      // 当前结构特征（服务端 -> 客户端）
+#define IDServerboundDiagnostics 315       // 客户端诊断信息（客户端 -> 服务端）
+#define IDCameraAimAssist 316              // 相机瞄准辅助（服务端 -> 客户端）
+#define IDContainerRegistryCleanup 317     // 容器注册表清理（服务端 -> 客户端）
+#define IDMovementEffect 318               // 移动效果（服务端 -> 客户端）
+#define IDSetMovementAuthority 319         // 设置移动权限（服务端 -> 客户端）
+#define IDCameraAimAssistPresets 320       // 相机瞄准辅助预设（服务端 -> 客户端）
+#define IDCameraAimAssistInstruction 321   // 相机瞄准辅助指令（客户端 -> 服务端）
+#define IDMovementPredictionSync 322       // 移动预测同步（客户端 -> 服务端）
+#define IDUpdateClientOptions 323          // 更新客户端选项（客户端 -> 服务端）
+#define IDPlayerVideoCapture 324           // 玩家视频录制（服务端 -> 客户端）
+#define IDPlayerUpdateEntityOverrides 325  // 玩家更新实体覆盖（服务端 -> 客户端）
+#define IDPlayerLocation 326               // 玩家位置（服务端 <-> 客户端）
+#define IDClientboundControlSchemeSet 327  // 服务端设置控制方案（服务端 -> 客户端）
+#define IDDebugDrawer 328                  // 调试绘制（服务端 -> 客户端）
+#define IDServerboundPackSettingChange 329 // 客户端资源包设置变更（客户端 -> 服务端）
+#define IDClientboundDataStore 330         // 客户端数据存储（服务端 -> 客户端）[协议 v898 起]
+#define IDGraphicsParameterOverride 331    // 图形参数覆盖（服务端 -> 客户端）
+#define IDServerboundDataStore 332         // 服务端数据存储（客户端 -> 服务端）[协议 v898 起]
+#define IDClientboundDataDrivenUIShowScreen 333 // 数据驱动 UI 显示界面（服务端 -> 客户端）[协议 v924 起]
+#define IDClientboundDataDrivenUICloseScreen 334 // 数据驱动 UI 关闭界面（服务端 -> 客户端）[协议 v924 起]
+#define IDClientboundDataDrivenUIReload 335 // 数据驱动 UI 重载（服务端 -> 客户端）[协议 v924 起]
+#define IDClientboundTextureShift 336      // 客户端纹理偏移（服务端 -> 客户端）[协议 v924 起]
+#define IDVoxelShapes 337                  // 体素形状（服务端 -> 客户端）[协议 v924 起]
+#define IDCameraSpline 338                 // 相机样条曲线（服务端 -> 客户端）[协议 v924 起]
+#define IDCameraAimAssistActorPriority 339 // 相机瞄准辅助实体优先级（服务端 -> 客户端）[协议 v924 起]
+#define IDResourcePacksReadyForValidation 340 // 资源包待校验（客户端 -> 服务端）[协议 v944 起]
+#define IDLocatorBar 341                   // 定位条（服务端 -> 客户端）[协议 v944 起]
+#define IDPartyChanged 342                 // 队伍变更（客户端 -> 服务端）[协议 v944 起]
+#define IDServerboundDataDrivenScreenClosed 343 // 客户端数据驱动界面已关闭（客户端 -> 服务端）[协议 v944 起]
+#define IDSyncWorldClocks 344              // 同步世界时钟（服务端 -> 客户端）[协议 v944 起]
+#define IDClientboundAttributeLayerSync 345 // 客户端属性层同步（服务端 -> 客户端）[协议 v944 起]
+#define IDServerStoreInfo 346              // 服务器商店信息（服务端 -> 客户端）[协议 v975 起]
+#define IDServerPresenceInfo 347           // 服务器在线状态信息（服务端 -> 客户端）[协议 v975 起]
+#define IDClientboundUpdateSoundData 348   // 客户端更新声音数据（服务端 -> 客户端）[协议 v1001 起]
+#define IDSendPartyDestinationCookie 349   // 发送队伍目标 Cookie（服务端 -> 客户端）[协议 v1001 起]
+#define IDPartyDestinationCookieResponse 350 // 队伍目标 Cookie 响应（客户端 -> 服务端）[协议 v1001 起]
+#define IDSetPlayerFurnaceOptions 351      // 设置玩家熔炉选项（服务端 <-> 客户端）[协议 v2193 起]
+#define IDRecordStarted 352                // 录制开始（服务端 -> 客户端）[协议 v2193 起]
+#define IDClientboundMatchmakingState 353  // 客户端匹配状态（服务端 -> 客户端）[协议 v2225 起]
+#define IDServerboundStonecutterSetRecipe 354 // 客户端切石机设置配方（客户端 -> 服务端）[协议 v2225 起]
+#define IDClientboundStonecutterSetRecipe 355 // 服务端切石机设置配方（服务端 -> 客户端）[协议 v2225 起]
+#define IDServerboundMatchmakingCancel 356 // 客户端取消匹配（客户端 -> 服务端）[协议 v2225 起]
+#define IDSetPassengerOfBlock 357          // 设置方块上的乘客（服务端 <-> 客户端）[协议 v2225 起]
+#define IDServerboundCursorItemDrag 358    // 客户端光标物品拖拽（客户端 -> 服务端）[协议 v2225 起]
+#define IDClientboundPlayAudioContent 359  // 客户端播放音频内容（服务端 -> 客户端）[协议 v2225 起]
+#define IDServerboundRegisterAudioContent 360 // 服务端注册音频内容（客户端 -> 服务端）[协议 v2225 起]
+
+
+#define PyRpcClientID 0x05db23ae
+#define PyRpcServerID 0x0094d408
+
+class PacketBase
+{
+public:
+	virtual ~PacketBase() = default;
+	virtual uint32_t ID() const = 0;   // 纯虚：新包类必须显式给出包号，防止静默继承 0
+	virtual std::vector<unsigned char> Serializ();
+	virtual void Deserializ(const std::vector<unsigned char>& pack);
+};
+// 注：注释掉的旧 BehaviourPackInfo（1.11 时代，HasScripts 只到 Win10）已移除。
+
+using namespace std;
+

@@ -1,0 +1,807 @@
+{
+  "dead_static_fn": [
+    {
+      "file": "application/Python/fopmodule.cpp",
+      "line": 85,
+      "name": "fop_new_module1",
+      "occurrences": 1
+    }
+  ],
+  "dead_static_var": [
+    {
+      "file": "application/Network/websocket_wrapper.cpp",
+      "line": 39,
+      "name": "_self_event_id",
+      "occurrences": 1
+    }
+  ],
+  "low_ref_exported": [],
+  "dead_decl": [
+    {
+      "file": "application/Core/CallbackManager.h",
+      "line": 37,
+      "name": "onStartGameEvent",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/CallbackManager.h",
+      "line": 40,
+      "name": "onDisconnectEvent",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/CallbackManager.h",
+      "line": 47,
+      "name": "onIDMoveActorAbsolute",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/CallbackManager.h",
+      "line": 48,
+      "name": "onIDMoveActorDelta",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/ClientInstance.h",
+      "line": 27,
+      "name": "OG",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/ClientInstance.h",
+      "line": 38,
+      "name": "ropExistingConnection",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/ClientInstance.h",
+      "line": 47,
+      "name": "ocketInitialize",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/ClientInstance.h",
+      "line": 101,
+      "name": "isconnectLocked",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/ClientInstance.h",
+      "line": 291,
+      "name": "ickHandel",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/ClientInstance.h",
+      "line": 316,
+      "name": "lifecycle_lk",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Core/ClientInstance.h",
+      "line": 328,
+      "name": "conn_lk",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Core/ConfigLoader.h",
+      "line": 15,
+      "name": "OG",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/FileUtils.h",
+      "line": 142,
+      "name": "renameFile",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/FileUtils.h",
+      "line": 184,
+      "name": "getline",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/Logger.h",
+      "line": 139,
+      "name": "setCategoryColor",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/Logger.h",
+      "line": 140,
+      "name": "enableCategory",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/Logger.h",
+      "line": 141,
+      "name": "disableCategory",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/Logger.h",
+      "line": 167,
+      "name": "ocaltime_s",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/Logger.h",
+      "line": 169,
+      "name": "ocaltime_r",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/Logger.h",
+      "line": 267,
+      "name": "getCategoryName",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/LoginAuth.h",
+      "line": 49,
+      "name": "utf8ToUnicodeEscape",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/MCPFileSystem.h",
+      "line": 45,
+      "name": "CPFileSystem",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/MCPFileSystem.h",
+      "line": 47,
+      "name": "CloseFile",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/MCPHash.h",
+      "line": 23,
+      "name": "inalize_round",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Core/MPayDelegate.h",
+      "line": 127,
+      "name": "SetUserData",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/MPayDelegate.h",
+      "line": 128,
+      "name": "GetUserData",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/MPayDelegate.h",
+      "line": 132,
+      "name": "Destroy",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 14,
+      "name": "getInst",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 15,
+      "name": "uninit",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 29,
+      "name": "doLogin",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 32,
+      "name": "doLogout",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 35,
+      "name": "getSauth",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 36,
+      "name": "getAccessToken",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 37,
+      "name": "getUid",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 38,
+      "name": "getHostId",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 39,
+      "name": "getAid",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 40,
+      "name": "getLoginJson",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 44,
+      "name": "extendFunc",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 108,
+      "name": "s_logHook",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 111,
+      "name": "s_del_onInitFinish",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 112,
+      "name": "s_del_onLoginFinish",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 113,
+      "name": "s_del_onLogoutFinish",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 114,
+      "name": "s_del_onCheckOrder",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 115,
+      "name": "s_del_onExtendFunc",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 116,
+      "name": "s_del_onLog",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 117,
+      "name": "s_del_onCompactViewClosed",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/NtUniSdkBase.h",
+      "line": 118,
+      "name": "s_del_noop",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/SkinConverter.h",
+      "line": 15,
+      "name": "skinDataToPng",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/SkinConverter.h",
+      "line": 19,
+      "name": "isValidSkinSize",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Core/StringSplitUtils.h",
+      "line": 63,
+      "name": "ppendRawText",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/AES_CTR.h",
+      "line": 21,
+      "name": "Process",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/AES_CTR.h",
+      "line": 24,
+      "name": "get_current_counter",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/AES_GCM.h",
+      "line": 10,
+      "name": "esGcm",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/AES_GCM.h",
+      "line": 24,
+      "name": "getTagSize",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/AES_GCM.h",
+      "line": 27,
+      "name": "generateRandomIv",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/BinaryReader.h",
+      "line": 15,
+      "name": "inaryReader",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/BinaryReader.h",
+      "line": 72,
+      "name": "ReadVarInt32",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/BinaryWriter.h",
+      "line": 96,
+      "name": "inaryWriter",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/ChaChaX.h",
+      "line": 43,
+      "name": "hacha_quarterround",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/ChaChaX.h",
+      "line": 68,
+      "name": "emcpy",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/ChaChaX.h",
+      "line": 85,
+      "name": "hacha_block",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/ECC.h",
+      "line": 22,
+      "name": "export_public_key",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/ECC.h",
+      "line": 24,
+      "name": "import_public_key",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/ECC.h",
+      "line": 26,
+      "name": "load_ec_private_key_from_pem",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/ECC.h",
+      "line": 28,
+      "name": "derive_shared_secret",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/ECDSA.h",
+      "line": 18,
+      "name": "EVP_PKEY_AS_EC_KEY",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/ECDSA.h",
+      "line": 19,
+      "name": "EC_KEY_AS_EVP_PKEY",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Crypto/PacketCompression.h",
+      "line": 60,
+      "name": "ompressInto",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/PacketCompression.h",
+      "line": 71,
+      "name": "ecompressInto",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/PacketCompression.h",
+      "line": 190,
+      "name": "mitLiteral",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/PacketCompression.h",
+      "line": 198,
+      "name": "mitCopy",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/PacketCompression.h",
+      "line": 240,
+      "name": "OG",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/WindowsEncodingConverter.h",
+      "line": 26,
+      "name": "ideCharToMultiByte",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/ZlibCompress.h",
+      "line": 87,
+      "name": "eflateReset",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/ZlibCompress.h",
+      "line": 106,
+      "name": "OG",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/ZlibCompress.h",
+      "line": 160,
+      "name": "nflateReset",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/ZlibCompress.h",
+      "line": 225,
+      "name": "nflateInit",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Crypto/ZlibCompress.h",
+      "line": 247,
+      "name": "nflateEnd",
+      "total_refs": 0
+    },
+    {
+      "file": "application/NBT/Tag.h",
+      "line": 68,
+      "name": "isScalar",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Network/ConnectInstance.h",
+      "line": 37,
+      "name": "onnectInstance",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Network/RakNetClient.h",
+      "line": 7,
+      "name": "CreateClient",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Network/RakNetClient.h",
+      "line": 9,
+      "name": "Disconnection",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Network/SocketCallback.h",
+      "line": 21,
+      "name": "ocketCallback",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Network/SocketCallback.h",
+      "line": 25,
+      "name": "setLostConnectCallback",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Network/SocketCallback.h",
+      "line": 34,
+      "name": "removeReceiveCallback",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Network/WebSockeVirtualWrapper.h",
+      "line": 16,
+      "name": "ebSocketClient",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Packets/CommandBlockUpdate.h",
+      "line": 51,
+      "name": "GetModeString",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/CommandOutput.h",
+      "line": 60,
+      "name": "GetAllMessages",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/InventoryTransaction.h",
+      "line": 63,
+      "name": "WriteItem",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/ItemStackRequest.h",
+      "line": 133,
+      "name": "riteSlotInfo",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Packets/PacketBuffer.h",
+      "line": 158,
+      "name": "nsureCapacityLocked",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Packets/PacketBuffer.h",
+      "line": 247,
+      "name": "ealActiveLocked",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Packets/PacketBuffer.h",
+      "line": 437,
+      "name": "eserveIdleLocked",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Packets/PacketBuffer.h",
+      "line": 485,
+      "name": "getBuffer",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/PlayerList.h",
+      "line": 117,
+      "name": "GetPlayerNames",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/SetActorData.h",
+      "line": 82,
+      "name": "SetFlag",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/SetActorData.h",
+      "line": 90,
+      "name": "SetCompound",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/StructureTemplateDataResponse.h",
+      "line": 66,
+      "name": "UnpackPos",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/SubChunkClient.h",
+      "line": 51,
+      "name": "PublishChunks",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/SubChunkClient.h",
+      "line": 82,
+      "name": "TryGetCachedSubChunk",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/SubChunkClient.h",
+      "line": 88,
+      "name": "BlockCacheStats",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/SubChunkClient.h",
+      "line": 164,
+      "name": "AddBlock",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Packets/SubChunkClient.h",
+      "line": 165,
+      "name": "AddBlocks",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 30,
+      "name": "OG",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 33,
+      "name": "yGILState_Release",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 41,
+      "name": "yErr_NoMemory",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 46,
+      "name": "y_DECREF",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 81,
+      "name": "yErr_Print",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 119,
+      "name": "etIncrefListItem",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 192,
+      "name": "etListItem",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 255,
+      "name": "yErr_SetString",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 290,
+      "name": "y_INCREF",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 316,
+      "name": "y_XDECREF",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 320,
+      "name": "yErr_Clear",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 356,
+      "name": "yList_SetItem",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/engine_wrapper.h",
+      "line": 388,
+      "name": "etDictItem",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/EventWorkerPool.h",
+      "line": 90,
+      "name": "OG",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/EventWorkerPool.h",
+      "line": 286,
+      "name": "ask",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PyEventHandler.h",
+      "line": 71,
+      "name": "y_DECREF",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PyEventHandler.h",
+      "line": 72,
+      "name": "yGILState_Release",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PyEventHandler.h",
+      "line": 80,
+      "name": "yErr_Print",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PyEventHandler.h",
+      "line": 89,
+      "name": "yErr_NoMemory",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PyEventHandler.h",
+      "line": 90,
+      "name": "y_XDECREF",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PyEventHandler.h",
+      "line": 96,
+      "name": "yTuple_SetItem",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PyEventHandler.h",
+      "line": 143,
+      "name": "y_INCREF",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PyEventHandler.h",
+      "line": 154,
+      "name": "y_XINCREF",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PyEventHandler.h",
+      "line": 226,
+      "name": "ispatch",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/PythonWrapperCallback.h",
+      "line": 87,
+      "name": "or",
+      "total_refs": 1
+    },
+    {
+      "file": "application/Python/TanGame.h",
+      "line": 28,
+      "name": "anLobbyGameCtx",
+      "total_refs": 0
+    },
+    {
+      "file": "application/Python/TanGame.h",
+      "line": 44,
+      "name": "setOnDataChannelClose",
+      "total_refs": 2
+    },
+    {
+      "file": "application/Python/TanGame.h",
+      "line": 86,
+      "name": "startWsConnectTimeout",
+      "total_refs": 2
+    }
+  ]
+}

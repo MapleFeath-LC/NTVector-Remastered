@@ -1,0 +1,9 @@
+{
+  "author": "Vector",
+  "version": "1.0.0",
+  "description": "把插件注册的控制台命令以 .con 前缀开放到游戏内，按玩家名白名单限制",
+  "limit_launcher": null,
+  "pre-plugins": {},
+  "plugin-type": "classic",
+  "plugin-id": "游戏内控制台命令"
+}

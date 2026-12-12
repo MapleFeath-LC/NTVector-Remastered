@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector Python API · 函数文档</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#635BFF;
+  --accent-hi:#7A73FF;
+  --accent-soft:rgba(99,91,255,.10);
+  --accent-line:rgba(99,91,255,.35);
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-mono:ui-monospace,"SF Mono","JetBrains Mono","Fira Code",Menlo,Consolas,"Liberation Mono",monospace;
+  --r-sm:4px;--r:6px;--r-lg:8px;
+  --sidebar-w:272px;--code-w:424px;
+  --tr:.18s cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="dark"]{
+  --bg:#080B17;--bg-2:#0E1324;--bg-3:#151B33;--bg-code:#0C1120;
+  --tx:#E7ECF7;--tx-2:#A2ACC6;--tx-3:#6B7695;
+  --bd:#1F2743;--bd-2:#2A3357;
+  --nav-hi:#151B33;--th:#101627;--row:#0A0F1E;
+  --ok:rgba(21,190,83,.14);--ok-tx:#4ADE80;
+  --req-bg:rgba(239,68,68,.14);--req-tx:#F87171;
+  --opt-bg:rgba(99,91,255,.14);--opt-tx:#A5A0FF;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(50,50,93,.55);
+  --tk:#C792EA;--ts:#A5E19A;--tn:#F7A56C;--tc:#5B6784;--tf:#82AAFF;--tb:#FFCB6B;
+}
+html[data-theme="light"]{
+  --bg:#FFFFFF;--bg-2:#F6F9FC;--bg-3:#EFF4FA;--bg-code:#F7F9FC;
+  --tx:#061B31;--tx-2:#425466;--tx-3:#8792A2;
+  --bd:#E3E8EE;--bd-2:#EDF2F8;
+  --nav-hi:#F1F5FA;--th:#F6F9FC;--row:#FBFCFE;
+  --ok:rgba(21,190,83,.12);--ok-tx:#108C3D;
+  --req-bg:rgba(239,68,68,.09);--req-tx:#DC2626;
+  --opt-bg:rgba(99,91,255,.08);--opt-tx:#635BFF;
+  --shadow:0 1px 2px rgba(50,50,93,.08),0 8px 24px -14px rgba(50,50,93,.28);
+  --tk:#7C3AED;--ts:#16A34A;--tn:#D97706;--tc:#98A2B3;--tf:#2563EB;--tb:#B45309;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);background:var(--bg);color:var(--tx);
+  font-size:15px;line-height:1.62;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background var(--tr),color var(--tr);
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bd-2);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--tx-3)}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+  background:var(--bg-2);border-right:1px solid var(--bd);
+  display:flex;flex-direction:column;z-index:60;
+  transition:transform var(--tr),background var(--tr);
+}
+.brand{padding:20px 20px 14px;border-bottom:1px solid var(--bd);display:flex;gap:11px;align-items:center}
+.mark{
+  width:30px;height:30px;border-radius:var(--r);flex:none;
+  background:linear-gradient(135deg,#635BFF,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px -2px rgba(99,91,255,.6);
+}
+.mark svg{width:16px;height:16px}
+.brand-t{font-size:14.5px;font-weight:500;letter-spacing:-.1px;color:var(--tx)}
+.brand-s{font-size:11.5px;color:var(--tx-3);margin-top:1px;font-variant-numeric:tabular-nums}
+.search{padding:12px 16px;border-bottom:1px solid var(--bd)}
+.search input{
+  width:100%;padding:7px 10px;border-radius:var(--r-sm);
+  border:1px solid var(--bd);background:var(--bg);color:var(--tx);
+  font-family:var(--font-sans);font-size:13px;outline:none;
+  transition:border-color var(--tr),box-shadow var(--tr);
+}
+.search input::placeholder{color:var(--tx-3)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.nav{flex:1;overflow-y:auto;padding:8px 10px 24px}
+.grp{margin-bottom:2px}
+.grp-h{
+  display:flex;align-items:center;gap:6px;width:100%;
+  padding:7px 8px;border:none;background:none;cursor:pointer;
+  font-family:var(--font-sans);font-size:11px;font-weight:600;
+  letter-spacing:.5px;text-transform:uppercase;color:var(--tx-3);
+  transition:color var(--tr);
+}
+.grp-h:hover{color:var(--tx)}
+.grp-mod{
+  font-family:var(--font-mono);font-size:10px;text-transform:none;letter-spacing:0;
+  color:var(--accent);background:var(--accent-soft);
+  padding:1px 5px;border-radius:3px;margin-left:auto;font-weight:500;
+}
+.chev{width:12px;height:12px;flex:none;transition:transform var(--tr);opacity:.7}
+.grp.closed .chev{transform:rotate(-90deg)}
+.grp-body{overflow:hidden;transition:max-height .22s cubic-bezier(.4,0,.2,1);border-left:1px solid var(--bd);margin-left:14px}
+.grp.closed .grp-body{max-height:0!important}
+.nav-i{
+  display:block;width:100%;text-align:left;border:none;background:none;cursor:pointer;
+  padding:5px 8px 5px 12px;border-radius:var(--r-sm);
+  font-family:var(--font-mono);font-size:12.5px;color:var(--tx-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:background var(--tr),color var(--tr);
+}
+.nav-i:hover{background:var(--nav-hi);color:var(--tx)}
+.nav-i.on{color:var(--accent-hi);background:var(--accent-soft);font-weight:500}
+.nav-i.hide{display:none}
+.side-f{padding:10px 18px;border-top:1px solid var(--bd);font-size:11px;color:var(--tx-3);font-variant-numeric:tabular-nums}
+
+/* ---------- Layout ---------- */
+.wrap{margin-left:var(--sidebar-w);display:flex;min-height:100vh;align-items:flex-start}
+.doc{flex:1;min-width:0;max-width:780px;padding:44px 52px 120px}
+.code{
+  width:var(--code-w);flex:none;position:sticky;top:0;height:100vh;
+  overflow-y:auto;background:var(--bg-code);border-left:1px solid var(--bd);
+  padding:40px 22px 120px;transition:background var(--tr);
+}
+
+/* ---------- Doc ---------- */
+.sec{scroll-margin-top:12px;margin-bottom:52px}
+.sec-h{font-size:29px;font-weight:300;letter-spacing:-.6px;line-height:1.2;color:var(--tx);margin-bottom:6px}
+.sec-d{font-size:15px;font-weight:300;color:var(--tx-2);line-height:1.7;max-width:66ch;margin-bottom:22px}
+.fn{
+  scroll-margin-top:12px;
+  background:var(--bg-2);border:1px solid var(--bd);border-radius:var(--r-lg);
+  padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow);
+  transition:border-color var(--tr),background var(--tr);
+}
+.fn.hot{border-color:var(--accent-line)}
+.fn-h{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.fn-m{font-family:var(--font-mono);font-size:11px;color:var(--accent);background:var(--accent-soft);padding:2px 6px;border-radius:3px}
+.fn-n{font-family:var(--font-mono);font-size:15px;font-weight:500;color:var(--tx);letter-spacing:-.1px}
+.fn-d{font-size:14px;font-weight:300;color:var(--tx-2);line-height:1.68;margin-bottom:14px}
+.sig{
+  font-family:var(--font-mono);font-size:12.5px;line-height:1.7;
+  background:var(--bg-code);border:1px solid var(--bd);border-left:2px solid var(--accent);
+  border-radius:var(--r-sm);padding:9px 12px;margin-bottom:14px;
+  color:var(--tx);overflow-x:auto;white-space:pre;
+}
+.lbl{
+  font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--tx-3);margin:16px 0 7px;
+}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{
+  text-align:left;padding:7px 10px;background:var(--th);
+  border-bottom:1px solid var(--bd);color:var(--tx-3);
+  font-size:10.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+}
+td{padding:9px 10px;border-bottom:1px solid var(--bd-2);vertical-align:top;line-height:1.55}
+tr:nth-child(even) td{background:var(--row)}
+.p-n{font-family:var(--font-mono);font-size:12.5px;color:var(--tx);font-weight:500;white-space:nowrap}
+.p-t{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
+.p-d{color:var(--tx-2);font-size:13px;font-weight:300}
+.b{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:600;white-space:nowrap}
+.b-req{background:var(--req-bg);color:var(--req-tx)}
+.b-opt{background:var(--opt-bg);color:var(--opt-tx)}
+.ret{
+  margin-top:14px;padding:11px 14px;background:var(--accent-soft);
+  border-left:2px solid var(--accent);border-radius:0 var(--r) var(--r) 0;font-size:13px;
+}
+.ret-t{font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:500}
+.ret-d{color:var(--tx-2);font-weight:300}
+.note{
+  margin-top:12px;padding:10px 14px;border-radius:var(--r);font-size:12.5px;
+  background:var(--ok);color:var(--ok-tx);border:1px solid rgba(21,190,83,.25);font-weight:300;
+}
+.warn{background:var(--req-bg);color:var(--req-tx);border-color:rgba(239,68,68,.25)}
+.txt{font-size:14px;font-weight:300;color:var(--tx-2);line-height:1.75}
+.txt+.txt{margin-top:10px}
+.txt code,.fn-d code,.p-d code,.ret-d code{
+  font-family:var(--font-mono);font-size:11.5px;background:var(--bg-3);
+  padding:1px 5px;border-radius:3px;color:var(--tx);
+}
+ul.kv{list-style:none;margin:6px 0}
+ul.kv li{padding:5px 0 5px 15px;position:relative;font-size:13.5px;font-weight:300;color:var(--tx-2)}
+ul.kv li::before{content:"";position:absolute;left:0;top:13px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* ---------- Code column ---------- */
+.cc{margin-bottom:16px;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;background:var(--bg-2);transition:border-color var(--tr)}
+.cc.hot{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.cc-h{
+  display:flex;align-items:center;gap:8px;padding:7px 10px;
+  background:var(--bg-3);border-bottom:1px solid var(--bd);
+}
+.cc-n{font-family:var(--font-mono);font-size:11.5px;color:var(--tx-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-tag{
+  font-size:9.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--tx-3);border:1px solid var(--bd-2);border-radius:3px;padding:1px 5px;flex:none;
+}
+.copy{
+  margin-left:auto;flex:none;border:1px solid var(--bd-2);background:var(--bg-2);
+  color:var(--tx-3);font-size:10.5px;padding:2px 8px;border-radius:3px;cursor:pointer;
+  font-family:var(--font-sans);transition:all var(--tr);
+}
+.copy:hover{color:var(--tx);border-color:var(--accent)}
+.copy.done{color:var(--ok-tx);border-color:rgba(21,190,83,.4);background:var(--ok)}
+pre{
+  padding:12px 14px;font-family:var(--font-mono);font-size:12px;line-height:1.72;
+  overflow-x:auto;background:var(--bg-code);color:var(--tx);
+}
+.lang-note{padding:10px 14px;font-size:12px;color:var(--tx-3);background:var(--bg-code);border-top:1px solid var(--bd)}
+
+/* syntax */
+.tk{color:var(--tk)}.ts{color:var(--ts)}.tn{color:var(--tn)}
+.tc{color:var(--tc);font-style:italic}.tf{color:var(--tf)}.tb{color:var(--tb)}
+
+/* ---------- Controls ---------- */
+.theme{
+  position:fixed;top:14px;right:16px;z-index:90;
+  background:var(--bg-3);border:1px solid var(--bd);border-radius:20px;
+  padding:6px 13px;cursor:pointer;display:flex;align-items:center;gap:6px;
+  font-family:var(--font-sans);font-size:12px;color:var(--tx-2);
+  box-shadow:var(--shadow);transition:all var(--tr);
+}
+.theme:hover{border-color:var(--accent);color:var(--tx)}
+.theme svg{width:13px;height:13px}
+.menu-btn,.scrim{display:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1280px){.code{width:372px}.doc{padding:40px 36px 120px}}
+@media(max-width:1080px){
+  .wrap{flex-direction:column}
+  .doc{max-width:none;padding:32px 32px 40px}
+  .code{
+    width:100%;position:static;height:auto;overflow:visible;
+    border-left:none;border-top:1px solid var(--bd);padding:28px 32px 80px;
+  }
+}
+@media(max-width:820px){
+  .sidebar{transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,.4)}
+  .sidebar.open{transform:translateX(0)}
+  .wrap{margin-left:0}
+  .doc{padding:26px 18px 32px;padding-top:60px}
+  .code{padding:22px 18px 60px}
+  .sec-h{font-size:23px}
+  .menu-btn{
+    display:flex;position:fixed;top:14px;left:14px;z-index:90;
+    width:36px;height:36px;align-items:center;justify-content:center;
+    background:var(--bg-3);border:1px solid var(--bd);border-radius:var(--r);
+    color:var(--tx);cursor:pointer;box-shadow:var(--shadow);
+  }
+  .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity var(--tr)}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .theme{right:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="打开导航">
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<div class="scrim" id="scrim"></div>
+
+<button class="theme" id="themeBtn" aria-label="切换主题">
+  <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+  <span id="themeTx">浅色</span>
+</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-t">Vector Python API</div>
+      <div class="brand-s">函数参考 · C++ 内核绑定</div>
+    </div>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="搜索函数名…" autocomplete="off"></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-f" id="stat"></div>
+</aside>
+
+<div class="wrap">
+  <main class="doc" id="doc"></main>
+  <aside class="code" id="code"></aside>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ============================ 数据 ============================
+   签名取自 application/PythonAPI/Stubs/*.pyi 与 Python/py_neolib.cpp 实现。
+   p: [参数名, 类型, 1=必填/0=可选, 说明]   r: [返回类型, 说明]
+*/
+var S = [
+{t:"概览", m:"", items:[
+ {n:"简介", k:"text", d:"Vector 把协议编解码、压缩、状态机等承重逻辑放在 C++ 内核中，通过 pybind11 / CPython C API 暴露为一组扁平的 Python 模块。Python 层只做胶水：拼参数、收结果、驱动业务逻辑。",
+  d2:"本页收录内核导出的全部函数，按模块分组；每个函数给出签名、参数表、返回值与可运行示例。返回值中的 JSON 均由 C++ 侧序列化，字段与 C++ 结构体逐字对应。"},
+ {n:"调用约定", k:"text", d:"四条贯穿全部模块的约定，违反任意一条都会得到非预期结果：",
+  li:["返回 <code>str</code> 的查询函数：成功返回 JSON 紧凑串，失败返回 <code>None</code>，不抛异常 —— 必须先判空再 <code>json.loads</code>。",
+      "<code>need_response</code> 与 <code>omit_response</code> 是两套通道：前者占用一个 retriever id 并等待回包，后者只投递。混用会导致回包串台。",
+      "监听类函数（<code>listen_*</code>）是开关，调用一次即开启；配套的 <code>consume_*</code> 才是取数，取完即清。",
+      "由 C 侧 <code>strdup</code> 产出的字符串可用 <code>neolib.free_mem(ptr)</code> 释放；返回 Python 对象的函数无需手动释放。"]}
+]},
+
+{t:"连接与生命周期", m:"neolib", d:"NeoOmega 桥接的启停与状态查询。连接建立前，所有 send_* / get_* 均无意义。", items:[
+ {n:"connect_omega", s:"connect_omega(addr: str) -> str",
+  d:"以给定监听地址接入已运行的 Omega 实例。返回空串表示成功，非空串为错误描述。",
+  p:[["addr","str",1,"Omega 监听地址，形如 <code>tcp://127.0.0.1:24013</code>。"]],
+  r:["str","空串 = 已连接；非空串 = 错误原因。不会抛异常。"],
+  e:"import neolib\n\nerr = neolib.connect_omega(\"tcp://127.0.0.1:24013\")\nif err:\n    raise RuntimeError(\"接入失败: \" + err)\n\nprint(neolib.omega_available())   # True"},
+ {n:"start_omega", s:"start_omega(addr: str, opts: str) -> str",
+  d:"拉起一个新的 Omega 实例并连接。与 connect_omega 的区别是本函数负责启动进程，opts 为启动参数 JSON。",
+  p:[["addr","str",1,"启动后监听的地址。"],
+     ["opts","str",1,"启动选项 JSON，如 <code>{\"token\":\"...\",\"server\":\"...\"}</code>；无选项传空串。"]],
+  r:["str","空串 = 启动并连接成功；非空串 = 错误原因。"],
+  e:"import json, neolib\n\nopts = json.dumps({\"server\": \"127.0.0.1:19132\"})\nerr = neolib.start_omega(\"tcp://127.0.0.1:24013\", opts)\nassert err == \"\", err"},
+ {n:"omega_available", s:"omega_available() -> bool",
+  d:"查询 Omega 桥当前是否可用（已连接且未断开）。轮询入口，不阻塞。", p:[],
+  r:["bool","可用为 True；未连接或已断开为 False。"],
+  e:"import neolib, time\n\nwhile not neolib.omega_available():\n    time.sleep(0.2)   # 等待桥接就绪\nprint(\"ready\")"},
+ {n:"omega_api_version", s:"omega_api_version() -> int",
+  d:"返回内核编译期记录的 Omega API 版本号，用于与本页文档版本对齐。", p:[],
+  r:["int","版本号整数。宿主与插件版本不一致时应拒绝加载。"],
+  e:"import neolib\n\nv = neolib.omega_api_version()\nif v < 1:\n    raise RuntimeError(\"内核过旧: \" + str(v))"},
+ {n:"reset_g_omega", s:"reset_g_omega() -> None",
+  d:"释放并重置全局 Omega 句柄。用于重连前清空残留状态；不会主动断开对端。", p:[],
+  r:["None","无返回值。"],
+  e:"import neolib\n\nneolib.reset_g_omega()\n# 之后重新 connect_omega / start_omega"},
+ {n:"free_mem", s:"free_mem(ptr) -> None",
+  d:"释放本模块返回的 C 内存（strdup / dup_bytes 产出物）。对同一指针重复释放是未定义行为。",
+  p:[["ptr","object",1,"由 neolib 返回的 C 内存句柄。"]],
+  r:["None","无返回值。"],
+  note:"仅对文档标注「C 内存」的返回值有效；普通 str / dict 返回值不要传入。",
+  e:"import neolib\n\nraw = neolib.get_client_player_pos()   # C 内存字符串\ndata = raw\nneolib.free_mem(raw)"}
+]},
+
+{t:"命令与发包", m:"neolib", d:"向游戏下发 MC 命令与原始数据包。所有 send_* 均为 fire-and-forget，不等待回包。", items:[
+ {n:"send_websocket_command_need_response", s:"send_websocket_command_need_response(cmd, retriever_id) -> None",
+  d:"经 WebSocket 通道下发命令，并要求回包挂到指定 retriever id 上。",
+  p:[["cmd","str",1,"完整命令文本，不含前导斜杠，如 <code>list</code>。"],
+     ["retriever_id","str",1,"回包检索 id，自行生成并保证同时段唯一。"]],
+  r:["None","无返回值；回包需另行消费。"],
+  e:"import uuid, neolib\n\nrid = uuid.uuid4().hex\nneolib.send_websocket_command_need_response(\"list\", rid)\n# 后续用 rid 取回包"},
+ {n:"send_player_command_need_response", s:"send_player_command_need_response(cmd, retriever_id) -> None",
+  d:"以玩家身份下发命令并要求回包。与 WebSocket 通道的区别是命令来源为玩家，权限与执行上下文不同。",
+  p:[["cmd","str",1,"命令文本。"],
+     ["retriever_id","str",1,"回包检索 id。"]],
+  r:["None","无返回值。"],
+  e:"import uuid, neolib\n\nrid = uuid.uuid4().hex\nneolib.send_player_command_need_response(\"testforblock ~ ~ ~ air\", rid)"},
+ {n:"send_websocket_command_omit_response", s:"send_websocket_command_omit_response(cmd) -> None",
+  d:"经 WebSocket 通道下发命令，丢弃回包。适合高频、无需结果的指令。",
+  p:[["cmd","str",1,"命令文本。"]],
+  r:["None","无返回值。"],
+  e:"import neolib\n\nfor i in range(10):\n    neolib.send_websocket_command_omit_response(\"say tick %d\" % i)"},
+ {n:"send_wo_command", s:"send_wo_command(cmd) -> None",
+  d:"下发 WO（WebSocket Origin）命令，用于无需玩家上下文的运维类指令。",
+  p:[["cmd","str",1,"命令文本。"]],
+  r:["None","无返回值。"],
+  e:"import neolib\n\nneolib.send_wo_command(\"gamerule showcoordinates true\")"},
+ {n:"send_game_packet", s:"send_game_packet(packet_id: int, json_str: str) -> str | None",
+  d:"把 JSON 序列化为指定编号的游戏数据包并发送。编号口径以 Packets/PacketBase.h 的 ID 宏表为准。",
+  p:[["packet_id","int",1,"包 ID，如 <code>56</code>（BlockActorData）。"],
+     ["json_str","str",1,"符合该包结构的 JSON 串。"]],
+  r:["str | None","成功返回 None；返回字符串即为错误信息。"],
+  e:"import json, neolib\n\n# 56 = BlockActorData：改写告示牌文本\nbody = {\"x\": 100, \"y\": 64, \"z\": 100,\n        \"nbt\": {\"Text\": \"Hello Vector\"}}\nerr = neolib.send_game_packet(56, json.dumps(body))\nif err:\n    print(\"send failed:\", err)"},
+ {n:"send_json_game_packet", s:"send_json_game_packet(packet_id: int, obj) -> str | None",
+  d:"send_game_packet 的对象版：内部完成 dict → JSON 转换，省去手工 dumps。",
+  p:[["packet_id","int",1,"包 ID。"],
+     ["obj","dict",1,"可 JSON 序列化的包体对象。"]],
+  r:["str | None","成功返回 None；返回字符串即为错误信息。"],
+  e:"import neolib\n\nerr = neolib.send_json_game_packet(56, {\n    \"x\": 100, \"y\": 64, \"z\": 100,\n    \"nbt\": {\"Text\": \"Hello Vector\"},\n})\nassert err is None, err"}
+]},
+
+{t:"查询", m:"neolib", d:"只读查询。除 get_all_online_players 外均为一次性快照，不做缓存。", items:[
+ {n:"get_all_online_players", s:"get_all_online_players() -> str | None",
+  d:"返回当前在线玩家列表的 JSON 串。列表由客户端维护，随玩家进出实时变化。",
+  p:[],
+  r:["str | None","JSON 数组串；未连接时返回 None。"],
+  e:"import json, neolib\n\nraw = neolib.get_all_online_players()\nplayers = json.loads(raw) if raw else []\nprint(\"在线 %d 人\" % len(players))\nfor p in players:\n    print(p[\"username\"], p[\"xuid\"])"},
+ {n:"get_player_by_name", s:"get_player_by_name(name: str) -> str | None",
+  d:"按玩家名精确查询玩家状态（uuid / xuid / 平台 / 权限位）。",
+  p:[["name","str",1,"玩家名，大小写敏感。"]],
+  r:["str | None","玩家状态 JSON 串；不存在或未连接返回 None。"],
+  e:"import json, neolib\n\nraw = neolib.get_player_by_name(\"Steve\")\nif raw is None:\n    print(\"离线或不存在\")\nelse:\n    p = json.loads(raw)\n    print(p[\"uuid\"], p[\"build_platform\"])"},
+ {n:"get_player_by_uuid", s:"get_player_by_uuid(uuid) -> str | None",
+  d:"按 UUID 查询玩家状态。改名后仍可追踪同一玩家，优先于按名查询。",
+  p:[["uuid","str | bytes",1,"玩家 UUID。"]],
+  r:["str | None","玩家状态 JSON 串；不存在返回 None。"],
+  e:"import json, neolib\n\nraw = neolib.get_player_by_uuid(\"9f8e...\")\nprint(json.loads(raw)[\"username\"] if raw else None)"},
+ {n:"get_block_runtime_id_by_name", s:"get_block_runtime_id_by_name(block_name: str) -> int",
+  d:"方块名 → 运行时 ID。写入方块前的必备换算；名称须带命名空间。",
+  p:[["block_name","str",1,"形如 <code>minecraft:stone</code>。"]],
+  r:["int","运行时 ID；未知方块返回 0。"],
+  e:"import neolib\n\nrid = neolib.get_block_runtime_id_by_name(\"minecraft:lectern\")\nif rid == 0:\n    raise ValueError(\"未知方块\")"},
+ {n:"get_block_entity_nbt", s:"get_block_entity_nbt(x: int, y: int, z: int, timeout_ms: int) -> str | None",
+  d:"读取指定坐标方块实体的 NBT。会下发结构请求并在超时窗口内等待回包，是阻塞调用。",
+  p:[["x","int",1,"方块 X 坐标。"],["y","int",1,"方块 Y 坐标。"],["z","int",1,"方块 Z 坐标。"],
+     ["timeout_ms","int",1,"等待回包的毫秒数；0 表示不等待。"]],
+  r:["str | None","NBT 的 JSON 串；超时或无方块实体返回 None。"],
+  note:"阻塞时间与 timeout_ms 等长，勿在高频循环里调用；批量读取优先用 request_structure。", warn:true,
+  e:"import json, neolib\n\nraw = neolib.get_block_entity_nbt(100, 64, 100, 3000)\nif raw:\n    print(json.loads(raw))"},
+ {n:"request_structure", s:"request_structure(x, y, z, size_x, size_y, size_z, structure_name, timeout_ms) -> str | None",
+  d:"请求一个长方体区域的结构数据。比逐点读 NBT 快一个量级，是大范围读方块的首选。",
+  p:[["x","int",1,"起点 X。"],["y","int",1,"起点 Y。"],["z","int",1,"起点 Z。"],
+     ["size_x","int",1,"X 方向边长。"],["size_y","int",1,"Y 方向边长。"],["size_z","int",1,"Z 方向边长。"],
+     ["structure_name","str",1,"结构名，用于回包匹配。"],
+     ["timeout_ms","int",1,"等待毫秒数。"]],
+  r:["str | None","结构 JSON 串；超时返回 None。"],
+  e:"import neolib\n\nraw = neolib.request_structure(0, 60, 0, 16, 16, 16,\n                              \"my_struct\", 5000)\nprint(\"pending:\", neolib.get_structure_request_pending_count())"}
+]},
+
+{t:"监听与事件", m:"neolib", d:"开关 + 消费两段式：listen_* 打开收集，consume_* 取走并清空。", items:[
+ {n:"listen_all_packets", s:"listen_all_packets() -> None",
+  d:"打开全包监听。此后内核开始把所有收发包放入队列；队列有上限，取慢了会丢包。",
+  p:[], r:["None","无返回值。"],
+  note:"全量监听开销显著，生产环境应配合 set_packet_filter_mode 只放行需要的包 ID。",
+  e:"import neolib\n\nneolib.listen_all_packets()\nwhile True:\n    pkt = neolib.consume_mc_packet()\n    if pkt is None:\n        break"},
+ {n:"consume_mc_packet", s:"consume_mc_packet() -> Any",
+  d:"取走一条已缓存的包记录并出队。无数据时立即返回，不阻塞。", p:[],
+  r:["Any","包记录；队列为空时返回 None。"],
+  e:"import neolib\n\nneolib.listen_all_packets()\nwhile True:\n    pkt = neolib.consume_mc_packet()\n    if pkt is None:\n        break\n    print(pkt[\"packet_id\"], pkt[\"packet_name\"])"},
+ {n:"listen_chat", s:"listen_chat() -> None",
+  d:"打开聊天监听。开启后聊天文本进入独立队列，与包队列互不干扰。", p:[],
+  r:["None","无返回值。"],
+  e:"import neolib\n\nneolib.listen_chat()\n# 聊天事件经 event_poll / consume_* 取出"},
+ {n:"set_packet_filter_mode", s:"set_packet_filter_mode(packet_id: int, enabled: int) -> str | None",
+  d:"按包 ID 单独开关监听。在全包监听的基础上做白名单裁剪，可显著降低序列化开销。",
+  p:[["packet_id","int",1,"包 ID。"],["enabled","int",1,"1 = 放行，0 = 丢弃。"]],
+  r:["str | None","成功返回 None；返回字符串为错误信息。"],
+  e:"import neolib\n\nneolib.listen_all_packets()\nfor pid in (9, 39, 56):\n    neolib.set_packet_filter_mode(pid, 1)   # 只留这几个包"},
+ {n:"get_packet_name_id_mapping", s:"get_packet_name_id_mapping() -> Any",
+  d:"取出包名称 ↔ ID 映射表。用于把日志里的数字 ID 还原成可读名称。", p:[],
+  r:["Any","映射表对象；不可用时返回 None。"],
+  e:"import neolib\n\nm = neolib.get_packet_name_id_mapping()\nprint(m[\"BlockActorData\"] if m else None)"}
+]},
+
+{t:"玩家与实体状态", m:"neolib", d:"位置、血量、实体元数据。位置类返回 JSON 串而非元组，需自行解析。", items:[
+ {n:"get_player_pos", s:"get_player_pos() -> str | None",
+  d:"本地玩家当前坐标快照。与 get_server_player_pos 的区别是本值来自客户端，未做服务端校正。",
+  p:[], r:["str | None","形如 <code>{\"x\":..,\"y\":..,\"z\":..}</code> 的 JSON 串；未就绪返回 None。"],
+  e:"import json, neolib\n\nraw = neolib.get_player_pos()\npos = json.loads(raw) if raw else None\nif pos:\n    print(\"%.2f %.2f %.2f\" % (pos[\"x\"], pos[\"y\"], pos[\"z\"]))"},
+ {n:"get_player_health", s:"get_player_health() -> float",
+  d:"本地玩家当前血量。", p:[], r:["float","血量值；未就绪返回 0.0。"],
+  e:"import neolib\n\nif neolib.get_player_health() < 6.0:\n    neolib.send_websocket_command_omit_response(\"effect @s regeneration 3 1\")"},
+ {n:"get_entity_pos", s:"get_entity_pos(entity_unique_id: int) -> str | None",
+  d:"按唯一 ID 查询任意实体坐标。", p:[["entity_unique_id","int",1,"实体唯一 ID。"]],
+  r:["str | None","坐标 JSON 串；实体不存在返回 None。"],
+  e:"import json, neolib\n\nraw = neolib.get_entity_pos(123456)\nprint(json.loads(raw) if raw else None)"},
+ {n:"has_actor_data", s:"has_actor_data(runtime_id: int) -> bool",
+  d:"该 runtime_id 是否已收到过 SetActorData（39 号包）。元数据是增量下发的，未收到前查询无意义。",
+  p:[["runtime_id","int",1,"实体运行时 ID。"]],
+  r:["bool","有记录为 True。"],
+  e:"import neolib\n\nrid = neolib.get_client_runtime_id()\nif neolib.has_actor_data(rid):\n    print(\"元数据已就绪\")"},
+ {n:"get_actor_data_flag", s:"get_actor_data_flag(runtime_id: int, key: int = 0, bit: int = 0) -> bool",
+  d:"读实体旗标位。常见取值：key=0 的 bit 1 = 潜行，bit 3 = 疾跑。",
+  p:[["runtime_id","int",1,"实体运行时 ID。"],
+     ["key","int",0,"元数据键，默认 0（Flags）。"],
+     ["bit","int",0,"旗标位序号。"]],
+  r:["bool","该位为 1 返回 True；键不存在或该位为 0 返回 False。"],
+  note:"键不存在与该位为 0 都返回 False —— 如需区分，先用 has_actor_data 判定。",
+  e:"import neolib\n\nrid = neolib.get_client_runtime_id()\nsneaking = neolib.get_actor_data_flag(rid, key=0, bit=1)\nprint(\"潜行中\" if sneaking else \"正常\")"},
+ {n:"get_actor_data_number", s:"get_actor_data_number(runtime_id: int, key: int) -> float",
+  d:"读标量型元数据（Byte / Int16 / Int32 / Int64 / Float32）。",
+  p:[["runtime_id","int",1,"实体运行时 ID。"],["key","int",1,"元数据键。"]],
+  r:["float","数值；键不存在返回 0.0。"],
+  e:"import neolib\n\nrid = neolib.get_client_runtime_id()\nscale = neolib.get_actor_data_number(rid, 38)   # 38 = 缩放"}
+]},
+
+{t:"方块 NBT 写入", m:"neolib", d:"协议里没有通用的「写方块 NBT」包，本组按方块类别选路：56 / 90 / 125 / 306 / replaceitem / setblock。", items:[
+ {n:"block_nbt_schema", s:"block_nbt_schema(block_name: str) -> str",
+  d:"查方块的方块实体 schema（类别 / 实体 id / 标量字段表）。构造 NBT 前先自检类型，可避免写入后被服务端静默丢弃。",
+  p:[["block_name","str",1,"方块名，如 <code>minecraft:lectern</code>。"]],
+  r:["str","schema JSON 串，含 category / fields 等键。"],
+  e:"import json, neolib\n\nsch = json.loads(neolib.block_nbt_schema(\"minecraft:lectern\"))\nprint(sch[\"category\"], sch[\"fields\"])"},
+ {n:"write_block_actor_nbt", s:"write_block_actor_nbt(x: int, y: int, z: int, nbt_json: str, block_name: str | None = None) -> str",
+  d:"通用主路径：走 BlockActorData（56）写方块实体 NBT。适用于告示牌文本、容器名、展示框物品等。",
+  p:[["x","int",1,"方块 X。"],["y","int",1,"方块 Y。"],["z","int",1,"方块 Z。"],
+     ["nbt_json","str",1,"要写入的 NBT 的 JSON 串。"],
+     ["block_name","str | None",0,"方块名。省略时走通用推断：number 一律按 Int/Double 处理，且不注入 id 字段。"]],
+  r:["str","结果 JSON 串。失败也返回 JSON：<code>{\"success\":false,\"error\":...}</code>；仅内存分配失败返回空。"],
+  e:"import json, neolib\n\nout = json.loads(neolib.write_block_actor_nbt(\n    100, 64, 100,\n    json.dumps({\"Text\": \"Hello\"}),\n    block_name=\"minecraft:standing_sign\",\n))\nprint(out[\"success\"])"},
+ {n:"place_nbt_block", s:"place_nbt_block(x, y, z, block_name, block_states=None, nbt_json=None, verify=0, timeout_ms=0) -> str",
+  d:"一站式放置：setblock 放方块 → 按类别选包写 NBT → 可选回读校验。",
+  p:[["x","int",1,"方块 X。"],["y","int",1,"方块 Y。"],["z","int",1,"方块 Z。"],
+     ["block_name","str",1,"方块名。"],
+     ["block_states","str | None",0,"方块状态 JSON 串。"],
+     ["nbt_json","str | None",0,"方块实体 NBT JSON 串。"],
+     ["verify","int",0,"非 0 时用 132/133 读回 1x1x1 并逐字段比对。"],
+     ["timeout_ms","int",0,"回读校验的等待毫秒数。"]],
+  r:["str","结果 JSON 串；<code>verify</code> 开启时含 <code>verified</code> 与 <code>mismatches</code> 字段。"],
+  e:"import json, neolib\n\nout = json.loads(neolib.place_nbt_block(\n    100, 64, 100,\n    \"minecraft:lectern\",\n    nbt_json=json.dumps({\"page\": 0, \"page_count\": 1}),\n    verify=1, timeout_ms=3000,\n))\nprint(out[\"verified\"], out.get(\"mismatches\"))"},
+ {n:"update_lectern", s:"update_lectern(x: int, y: int, z: int, page: int, page_count: int) -> str",
+  d:"走 LecternUpdate（125）设置讲台页码。page 与 page_count 由 C++ 侧夹到 0..255。",
+  p:[["x","int",1,"方块 X。"],["y","int",1,"方块 Y。"],["z","int",1,"方块 Z。"],
+     ["page","int",1,"目标页码，夹到 0..255。"],
+     ["page_count","int",1,"总页数，夹到 0..255。"]],
+  r:["str","结果 JSON 串。"],
+  e:"import neolib\n\nprint(neolib.update_lectern(100, 64, 100, 3, 12))"},
+ {n:"write_container_items", s:"write_container_items(x: int, y: int, z: int, items_json: str) -> str",
+  d:"写容器内容。协议无直写容器的包，内部走 <code>replaceitem block &lt;pos&gt; slot.container &lt;n&gt;</code>。",
+  p:[["x","int",1,"容器 X。"],["y","int",1,"容器 Y。"],["z","int",1,"容器 Z。"],
+     ["items_json","str",1,"物品数组 JSON，形如 <code>[{\"slot\":0,\"name\":\"minecraft:stone\",\"count\":1,\"damage\":0}]</code>。"]],
+  r:["str","结果 JSON 串。"],
+  e:"import json, neolib\n\nitems = [{\"slot\": 0, \"name\": \"minecraft:stone\", \"count\": 64}]\nprint(neolib.write_container_items(100, 64, 100, json.dumps(items)))"}
+]},
+
+{t:"事件系统", m:"engine", d:"注册 / 派发 / 清理。回调按 priority 升序执行，同优先级按注册顺序。", items:[
+ {n:"register", s:"register(callback, event_name: str) -> None",
+  d:"注册一个业务事件回调。同名事件可挂多个回调，按注册顺序依次执行。",
+  p:[["callback","Callable",1,"接收事件参数的可调用对象。"],
+     ["event_name","str",1,"事件名，如 <code>on_chat</code>。"]],
+  r:["None","无返回值。"],
+  e:"import engine\n\ndef on_chat(ev):\n    print(\"chat:\", ev)\n\nengine.register(on_chat, \"on_chat\")\nengine.trigger(\"on_chat\", {\"text\": \"hi\"})"},
+ {n:"unregister", s:"unregister(event_name: str, callback=None) -> bool",
+  d:"注销回调。省略 callback 时清空该事件的全部回调。",
+  p:[["event_name","str",1,"事件名。"],
+     ["callback","Callable | None",0,"要注销的回调；省略则清空该事件。"]],
+  r:["bool","成功注销返回 True；事件不存在返回 False。"],
+  e:"import engine\n\nengine.unregister(\"on_chat\", on_chat)   # 注销单个\nengine.unregister(\"on_chat\")            # 清空该事件"},
+ {n:"trigger", s:"trigger(event_name: str, args=()) -> None",
+  d:"同步派发事件。回调抛出的异常会被吞掉以保证后续回调继续执行。",
+  p:[["event_name","str",1,"事件名。"],
+     ["args","Sequence | Any",0,"传给回调的参数；单参数时可直接传对象。"]],
+  r:["None","无返回值。"],
+  e:"import engine\n\nengine.trigger(\"on_tick\", [1, 2, 3])"},
+ {n:"register_protocol_event", s:"register_protocol_event(packet_id: int, callback, is_kernel: bool, priority: int = 0) -> None",
+  d:"按包 ID 注册原始字节回调。回调收到未经解析的 payload，适合自定义协议扩展。",
+  p:[["packet_id","int",1,"包 ID。"],
+     ["callback","Callable[[bytes], Any]",1,"接收 bytes payload 的回调。"],
+     ["is_kernel","bool",1,"True 注册为内核回调，不受用户级清理影响。"],
+     ["priority","int",0,"优先级，数值小者先执行。"]],
+  r:["None","无返回值。"],
+  note:"回调内不要做阻塞操作；阻断式逻辑请改用业务事件，避免拖慢协议线程。",
+  e:"import engine\n\ndef on_raw(payload: bytes):\n    print(\"raw\", len(payload))\n\nengine.register_protocol_event(56, on_raw, is_kernel=False, priority=10)"},
+ {n:"register_structured_protocol_event", s:"register_structured_protocol_event(packet_id, callback, is_kernel=False, priority=0) -> None",
+  d:"按包 ID 注册结构化回调。回调收到已解析的 ProtocolEvent 字典，含 packet_name / parsed / data / error。",
+  p:[["packet_id","int",1,"包 ID。"],
+     ["callback","Callable[[ProtocolEvent], Any]",1,"接收结构化事件的回调。"],
+     ["is_kernel","bool",0,"是否内核回调，默认 False。"],
+     ["priority","int",0,"优先级，默认 0。"]],
+  r:["None","无返回值。"],
+  e:"import engine\n\ndef on_actor_data(ev):\n    if ev[\"parsed\"]:\n        print(ev[\"data\"])\n\nengine.register_structured_protocol_event(39, on_actor_data)"},
+ {n:"get_events_info", s:"get_events_info() -> dict[str, list[int]]",
+  d:"返回事件名 → 回调信息列表的映射，用于排查「注册了但没触发」。", p:[],
+  r:["dict[str, list[int]]","事件名到回调信息列表的字典；无事件时为空字典。"],
+  e:"import engine\n\nfor name, info in engine.get_events_info().items():\n    print(name, info)"}
+]},
+
+{t:"动作与输入", m:"engine", d:"本地输入模拟与进程级动作。均为单向投递，不返回结果。", items:[
+ {n:"command", s:"command(command: str) -> None",
+  d:"执行一条游戏命令，等价于在聊天框输入。",
+  p:[["command","str",1,"命令文本，可带前导斜杠。"]],
+  r:["None","无返回值。"],
+  e:"import engine\n\nengine.command(\"/gamemode creative\")"},
+ {n:"send", s:"send(data: bytes) -> None",
+  d:"把原始字节直接投递到协议发送队列。调用方需自行保证字节序与包格式正确。",
+  p:[["data","bytes",1,"完整序列化后的包字节。"]],
+  r:["None","无返回值。"],
+  e:"import engine, packets\n\nbody = b\"\"\nengine.send(packets.encode(56, body))"},
+ {n:"move", s:"move(x: float, y: float, z: float) -> None",
+  d:"移动本地玩家到绝对坐标。相对移动请先读取当前坐标再叠加。",
+  p:[["x","float",1,"目标 X。"],["y","float",1,"目标 Y。"],["z","float",1,"目标 Z。"]],
+  r:["None","无返回值。"],
+  e:"import engine\n\nengine.move(100.5, 64.0, 100.5)"},
+ {n:"get_entity_runtime_id", s:"get_entity_runtime_id() -> int | None",
+  d:"本地玩家的实体运行时 ID。多数按实体查询的函数都需要它作为入参。", p:[],
+  r:["int | None","运行时 ID；尚未进入世界返回 None。"],
+  e:"import engine\n\nrid = engine.get_entity_runtime_id()\nif rid is None:\n    print(\"未进入世界\")"},
+ {n:"quit", s:"quit(message: str = '', flush_timeout_ms: int = 500) -> Any",
+  d:"请求退出游戏。先广播退出事件，再在给定超时内冲刷未发送的缓冲。",
+  p:[["message","str",0,"退出提示文案，默认空串。"],
+     ["flush_timeout_ms","int",0,"冲刷发送缓冲的毫秒数，默认 500。"]],
+  r:["Any","内核返回的退出结果。"],
+  e:"import engine\n\nengine.quit(\"bye\", flush_timeout_ms=1000)"}
+]},
+
+{t:"链路遥测", m:"tools", d:"链路质量与服务端性能指标。全部为本地采样，不产生额外网络流量。", items:[
+ {n:"net_latency", s:"net_latency() -> int",
+  d:"当前往返延迟（毫秒）。基于协议栈已有探测，不额外发包。", p:[],
+  r:["int","毫秒；未连接或尚无样本返回 -1。"],
+  e:"import tools\n\nlat = tools.net_latency()\nprint(\"%d ms\" % lat if lat >= 0 else \"未连接\")"},
+ {n:"net_snapshot", s:"net_snapshot() -> dict[str, Any]",
+  d:"完整链路快照，含 latency / loss / throughput / send_buffer / local_queue / packets。", p:[],
+  r:["dict[str, Any]","快照字典；键名与 net_report(as_json=True) 的 JSON 键逐字一致。"],
+  e:"import tools\n\nsnap = tools.net_snapshot()\nprint(snap[\"latency\"], snap[\"loss\"], snap[\"send_buffer\"])"},
+ {n:"net_report", s:"net_report(as_json: bool = False) -> str",
+  d:"链路报告。默认返回可读文本，as_json=True 返回结构化 JSON。",
+  p:[["as_json","bool",0,"True 返回 JSON 串，False 返回可读文本。"]],
+  r:["str","报告文本或 JSON 串。"],
+  e:"import json, tools\n\nprint(tools.net_report())                 # 人类可读\nd = json.loads(tools.net_report(True))    # 机器可读"},
+ {n:"tps", s:"tps() -> str | float",
+  d:"服务端 TPS。服务端尚未完成首轮计算时返回占位字符串。", p:[],
+  r:["str | float","float 值；值为 0（未完成计算）时返回字符串 <code>未完成计算</code>。"],
+  note:"返回值类型不稳定，判空前先做 isinstance(v, float) 判断。多口径与 1/5/10 分钟平均值见 tps_detail()。",
+  e:"import tools\n\nv = tools.tps()\nprint(v if isinstance(v, str) else \"%.1f tps\" % v)"},
+ {n:"tps_detail", s:"tps_detail() -> dict[str, Any]",
+  d:"服务端 TPS 高精度多口径 + 1/5/10 分钟长窗口平均（全部保留 1 位小数）。", p:[],
+  r:["dict[str, Any]","含 ready / instant / window / ewma / min / max / target，以及 avg_1m / avg_5m / avg_10m 与 avg_*_ready；未算出时数值为 0。"],
+  e:"import tools\n\nd = tools.tps_detail()\nprint(\"now %.1f / 1m %.1f / 10m %.1f\" % (d[\"window\"], d[\"avg_1m\"], d[\"avg_10m\"]))"},
+ {n:"mspt", s:"mspt() -> dict[str, Any]",
+  d:"服务端 MSPT（毫秒每刻，只含服务端口径）。耗时字段保留 2 位小数。", p:[],
+  r:["dict[str, Any]","含 server_ms / server_ms_instant / server_ms_ewma / server_ms_min / server_ms_max / server_ms_avg_1m / _5m / _10m / ok / server_ready / target_ms 等键；-1 = 未完成计算。"],
+  e:"import tools\n\nm = tools.mspt()\nprint(\"server %.2f ms\" % m[\"server_ms\"])\nprint(\"1m avg %.2f ms\" % m[\"server_ms_avg_1m\"])"},
+ {n:"platform", s:"platform() -> str",
+  d:"运行平台标签，用于分支处理平台差异（路径、权限、终端能力）。", p:[],
+  r:["str","<code>Windows</code> / <code>Linux</code> / <code>Termux(Android)</code>。"],
+  e:"import tools\n\nprint(tools.platform())   # Windows"}
+]},
+
+{t:"位置与飞行", m:"tools", d:"开关类函数读写合一：传 None 只读，传值则写入，返回操作后的当前值。", items:[
+ {n:"pos_sync", s:"pos_sync(enabled: bool | None = None) -> bool",
+  d:"读取或设置「位置同步」开关。关闭后本地坐标不再回填给上层。",
+  p:[["enabled","bool | None",0,"None = 只读；True/False = 设置。"]],
+  r:["bool","操作后的当前开关状态。"],
+  e:"import tools\n\ncur = tools.pos_sync(None)     # 只读\ntools.pos_sync(False)          # 关闭同步"},
+ {n:"fly_enable", s:"fly_enable(enabled: bool | None = None) -> bool",
+  d:"飞行总开关。关闭总开关会立即中断进行中的飞行。",
+  p:[["enabled","bool | None",0,"None = 只读；True/False = 设置。"]],
+  r:["bool","操作后的当前开关状态。"],
+  e:"import tools\n\nif not tools.fly_enable(None):\n    tools.fly_enable(True)"},
+ {n:"fly_status", s:"fly_status() -> dict[str, Any]",
+  d:"飞行状态快照。排障时先看这个，再决定是否需要 stop 后重开。", p:[],
+  r:["dict[str, Any]","状态字典，含开关、模式标志等字段。"],
+  e:"import tools\n\nprint(tools.fly_status())"},
+ {n:"fly_start", s:"fly_start() -> bool",
+  d:"开始飞行。总开关关闭时会自动打开。", p:[],
+  r:["bool","启动成功返回 True。"],
+  e:"import tools\n\nif tools.fly_start():\n    tools.fly_move(0, 10, 0)"},
+ {n:"fly_move", s:"fly_move(dx: float, dy: float, dz: float) -> None",
+  d:"按增量移动。相对移动，非绝对坐标。",
+  p:[["dx","float",1,"X 增量。"],["dy","float",1,"Y 增量。"],["dz","float",1,"Z 增量。"]],
+  r:["None","无返回值。"],
+  e:"import tools\n\ntools.fly_start()\ntools.fly_move(0.0, 12.0, 0.0)   # 上升 12 格\ntools.fly_move(20.0, 0.0, 0.0)   # 水平前进"},
+ {n:"fly_rotate", s:"fly_rotate(pitch: float, yaw: float, seconds: float) -> None",
+  d:"在给定秒数内平滑转到指定 pitch / yaw。用于录制或平滑视角。",
+  p:[["pitch","float",1,"目标俯仰角。"],["yaw","float",1,"目标偏航角。"],["seconds","float",1,"过渡时长（秒）。"]],
+  r:["None","无返回值。"],
+  e:"import tools\n\ntools.fly_rotate(0.0, 90.0, 1.5)   # 1.5 秒内转向 yaw=90"}
+]},
+
+{t:"NBT 编解码", m:"nbt", d:"C++ 实现的 NBT 读写，带深度与元素数上限，避免恶意载荷导致栈溢出。", items:[
+ {n:"loads", s:"loads(data: bytes, encoding='utf-8', allow_trailing_data=False, max_depth=512, max_elements=0) -> Document",
+  d:"把 NBT 字节解析为 Document。解析失败抛 NbtError。",
+  p:[["data","bytes",1,"NBT 字节流。"],
+     ["encoding","str",0,"字符串编码，默认 utf-8。"],
+     ["allow_trailing_data","bool",0,"是否允许尾部冗余字节，默认 False。"],
+     ["max_depth","int",0,"最大嵌套深度，默认 512。"],
+     ["max_elements","int",0,"最大元素数，0 表示不限制。"]],
+  r:["Document","文档对象，含根 Tag、根名与读取字节数。"],
+  e:"import nbt\n\ndoc = nbt.loads(raw_bytes)\nprint(doc.GetRootName(), doc.GetBytesRead())"},
+ {n:"dumps", s:"dumps(root: Tag, root_name: str = '', encoding: str = 'utf-8') -> bytes",
+  d:"把根 Tag 序列化为 NBT 字节。与 loads 互为逆操作。",
+  p:[["root","Tag",1,"根标签。"],
+     ["root_name","str",0,"根名，默认空串。"],
+     ["encoding","str",0,"字符串编码，默认 utf-8。"]],
+  r:["bytes","序列化后的 NBT 字节。"],
+  e:"import nbt\n\nroot = nbt.Tag.Compound({\"Text\": nbt.Tag.String(\"hi\")})\nblob = nbt.dumps(root, root_name=\"\")"},
+ {n:"flatten", s:"flatten(tag: Tag) -> dict[str, str]",
+  d:"把嵌套 NBT 摊平成 路径 → 字符串值 的字典，便于 diff 与模糊匹配。",
+  p:[["tag","Tag",1,"要摊平的标签。"]],
+  r:["dict[str, str]","路径到字符串值的映射。"],
+  e:"import nbt\n\nflat = nbt.flatten(doc.GetRoot())\nfor path, val in flat.items():\n    print(path, \"=\", val)"},
+ {n:"Tag.Compound", s:"Tag.Compound(values: Mapping[str, Tag] = {}) -> Tag",
+  d:"构造复合标签。配套的 Get / Set / Contains / Erase / ToSnbt 提供读写与 SNBT 输出。",
+  p:[["values","Mapping[str, Tag]",0,"初始键值对，默认为空。"]],
+  r:["Tag","复合标签对象。"],
+  e:"import nbt\n\ntag = nbt.Tag.Compound({\n    \"id\":   nbt.Tag.String(\"minecraft:lectern\"),\n    \"page\": nbt.Tag.Int(0),\n})\nprint(tag.ToSnbt())\nprint(tag.Get(\"page\").GetValue())"}
+]},
+
+{t:"世界状态", m:"game_state", d:"结构化只读视图。相比 neolib 的 JSON 串查询，本模块直接返回 TypedDict，免去解析。", items:[
+ {n:"get_local_player", s:"get_local_player() -> LocalPlayerState | None",
+  d:"本地玩家状态：运行时 ID、坐标、朝向。坐标与朝向在尚未同步时为 None。", p:[],
+  r:["LocalPlayerState | None","含 entity_runtime_id / position / rotation 的字典；未进入世界返回 None。"],
+  e:"import game_state\n\nlp = game_state.get_local_player()\nif lp and lp[\"position\"]:\n    print(lp[\"position\"][\"y\"])"},
+ {n:"get_players", s:"get_players() -> list[PlayerState]",
+  d:"当前全部玩家列表。每个元素含 uuid / username / xuid / 平台 / 权限位。", p:[],
+  r:["list[PlayerState]","玩家列表；无玩家时为空列表。"],
+  e:"import game_state\n\nfor p in game_state.get_players():\n    print(p[\"username\"], p[\"xuid\"])"},
+ {n:"get_block_actor", s:"get_block_actor(x: int, y: int, z: int) -> dict[str, object] | None",
+  d:"读取已缓存的方块实体。非阻塞：缓存里没有就返回 None，不会下发请求。",
+  p:[["x","int",1,"方块 X。"],["y","int",1,"方块 Y。"],["z","int",1,"方块 Z。"]],
+  r:["dict | None","方块实体字典；未缓存返回 None。"],
+  note:"与 neolib.get_block_entity_nbt 的区别：本函数只读本地缓存，不等待网络回包。",
+  e:"import game_state\n\nbe = game_state.get_block_actor(100, 64, 100)\nprint(be[\"id\"] if be else \"未缓存\")"},
+ {n:"request_subchunks_async", s:"request_subchunks_async(origin_x, origin_y, origin_z, offsets, timeout_ms=-1) -> AsyncSubchunkRequest",
+  d:"异步批量取子区块方块。返回句柄，用 result() 取结果，可 cancel。",
+  p:[["origin_x","int",1,"原点 X。"],["origin_y","int",1,"原点 Y。"],["origin_z","int",1,"原点 Z。"],
+     ["offsets","list[tuple[int,int,int]]",1,"相对原点的子区块偏移列表。"],
+     ["timeout_ms","int",0,"等待毫秒数，-1 表示无限等待。"]],
+  r:["AsyncSubchunkRequest","异步句柄：done() / cancel() / cancelled() / result(timeout_ms)。"],
+  e:"import game_state\n\nreq = game_state.request_subchunks_async(\n    0, 0, 0, [(0, 0, 0), (1, 0, 0)], timeout_ms=3000)\nif req.done():\n    blocks = req.result(3000)\n    print(len(blocks))"}
+]}
+];
+
+/* ============================ 渲染 ============================ */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+var KW = ("def class return if elif else for while break continue import from as with try except finally raise lambda "
+  + "None True False and or not in is pass yield global assert del async await").split(" ");
+var KWS = {};
+for (var i=0;i<KW.length;i++) KWS[KW[i]] = 1;
+var BI = ("print len range int float str bool dict list tuple set json isinstance self").split(" ");
+var BIS = {};
+for (var j=0;j<BI.length;j++) BIS[BI[j]] = 1;
+
+function hl(src){
+  var s = esc(src);
+  var re = /(#[^\n]*)|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\b\d+(?:\.\d+)?\b|[A-Za-z_]\w*/g;
+  return s.replace(re, function(m){
+    var c = m.charAt(0);
+    if (c === "#") return '<span class="tc">' + m + "</span>";
+    if (c === '"' || c === "'") return '<span class="ts">' + m + "</span>";
+    if (c >= "0" && c <= "9") return '<span class="tn">' + m + "</span>";
+    if (KWS[m]) return '<span class="tk">' + m + "</span>";
+    if (BIS[m]) return '<span class="tb">' + m + "</span>";
+    return m;
+  });
+}
+
+/* 分配全局序号：导航、文档卡、代码块三者一一对应 */
+var seq = 0, flat = [];
+for (var a=0;a<S.length;a++){
+  for (var b=0;b<S[a].items.length;b++){
+    var it = S[a].items[b];
+    it.idx = seq++; it.sec = a; flat.push(it);
+  }
+}
+
+function paramRows(p){
+  if (!p || !p.length) return '<div class="p-d" style="padding:8px 10px">无参数</div>';
+  var h = "<table><thead><tr><th>参数</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody>";
+  for (var i=0;i<p.length;i++){
+    var r = p[i];
+    h += "<tr><td><span class='p-n'>"+esc(r[0])+"</span></td>"
+       + "<td><span class='p-t'>"+esc(r[1])+"</span></td>"
+       + "<td><span class='b "+(r[2]?"b-req":"b-opt")+"'>"+(r[2]?"必填":"可选")+"</span></td>"
+       + "<td><span class='p-d'>"+r[3]+"</span></td></tr>";
+  }
+  return h + "</tbody></table>";
+}
+
+function docHtml(){
+  var out = "";
+  for (var i=0;i<S.length;i++){
+    var g = S[i];
+    out += '<section class="sec" id="sec-'+i+'">'
+         + '<h1 class="sec-h">'+esc(g.t)+'</h1>'
+         + (g.d ? '<p class="sec-d">'+g.d+'</p>' : "");
+    for (var k=0;k<g.items.length;k++){
+      var f = g.items[k];
+      out += '<div class="fn" id="f-'+f.idx+'">';
+      if (f.k === "text"){
+        out += '<div class="fn-h"><span class="fn-n" style="font-size:17px;font-weight:300;letter-spacing:-.2px">'+esc(f.n)+'</span></div>'
+             + '<div class="txt">'+f.d+'</div>'
+             + (f.d2 ? '<div class="txt">'+f.d2+'</div>' : "")
+             + (f.li ? '<ul class="kv">'+f.li.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>' : "");
+      } else {
+        out += '<div class="fn-h">'
+             + (g.m ? '<span class="fn-m">'+esc(g.m)+'</span>' : "")
+             + '<span class="fn-n">'+esc(f.n)+'</span></div>'
+             + '<div class="fn-d">'+f.d+'</div>'
+             + (f.s ? '<div class="sig">'+esc(f.s)+'</div>' : "")
+             + '<div class="lbl">参数</div>' + paramRows(f.p)
+             + '<div class="lbl">返回值</div>'
+             + '<div class="ret"><span class="ret-t">'+esc(f.r[0])+'</span> <span class="ret-d">'+f.r[1]+'</span></div>'
+             + (f.note ? '<div class="note">'+(f.warn?"<strong>注意</strong> ":"")+f.note+'</div>' : "");
+      }
+      out += "</div>";
+    }
+    out += "</section>";
+  }
+  return out;
+}
+
+function navHtml(){
+  var out = "";
+  for (var i=0;i<S.length;i++){
+    var g = S[i];
+    out += '<div class="grp" data-g="'+i+'"><button class="grp-h">'
+         + '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
+         + esc(g.t)
+         + (g.m ? '<span class="grp-mod">'+esc(g.m)+'</span>' : "")
+         + '</button><div class="grp-body">';
+    for (var k=0;k<g.items.length;k++){
+      var f = g.items[k];
+      out += '<button class="nav-i" data-i="'+f.idx+'">'+esc(f.n)+'</button>';
+    }
+    out += "</div></div>";
+  }
+  return out;
+}
+
+var BOOT = "import neolib, tools\n\n# 1) 接入内核，返回空串即成功\nerr = neolib.connect_omega(\"tcp://127.0.0.1:24013\")\nassert err == \"\", err\n\n# 2) 下发一条命令（不等待回包）\nneolib.send_websocket_command_omit_response(\"say hello\")\n\n# 3) 读一次链路延迟\nlat = tools.net_latency()\nprint(\"%d ms\" % lat if lat >= 0 else \"未连接\")";
+
+function codeHtml(){
+  var out = '<div class="cc" id="c-boot"><div class="cc-h">'
+          + '<span class="cc-tag">Python</span><span class="cc-n">快速开始</span>'
+          + '<button class="copy" data-boot="1">复制</button>'
+          + '</div><pre>' + hl(BOOT) + '</pre></div>';
+  for (var i=0;i<flat.length;i++){
+    var f = flat[i];
+    if (f.k === "text") continue;
+    out += '<div class="cc" id="c-'+f.idx+'"><div class="cc-h">'
+         + '<span class="cc-tag">Python</span>'
+         + '<span class="cc-n">'+esc(f.n)+'</span>'
+         + '<button class="copy" data-c="'+f.idx+'">复制</button>'
+         + '</div><pre>'+hl(f.e)+'</pre></div>';
+  }
+  return out;
+}
+
+var docEl  = document.getElementById("doc");
+var navEl  = document.getElementById("nav");
+var codeEl = document.getElementById("code");
+docEl.innerHTML  = docHtml();
+navEl.innerHTML  = navHtml();
+codeEl.innerHTML = codeHtml() + '<div class="lang-note">示例均为 Python 3；模块由内核注入，无需 pip 安装。</div>';
+
+var modCount = {};
+for (var q=0;q<flat.length;q++){ var mm = S[flat[q].sec].m; if (mm) modCount[mm] = 1; }
+var nMod = 0; for (var key in modCount) if (modCount.hasOwnProperty(key)) nMod++;
+var nFn = 0; for (var w=0;w<flat.length;w++) if (flat[w].k !== "text") nFn++;
+document.getElementById("stat").textContent = nFn + " 个函数 · " + nMod + " 个模块 · " + S.length + " 个分组";
+
+/* ============================ 交互 ============================ */
+var wide = function(){ return window.matchMedia("(min-width: 821px)").matches; };
+var desk = function(){ return window.matchMedia("(min-width: 1081px)").matches; };
+
+/* 折叠分组 */
+var grps = navEl.querySelectorAll(".grp");
+for (var gi=0; gi<grps.length; gi++) (function(el){
+  var body = el.querySelector(".grp-body");
+  body.style.maxHeight = body.scrollHeight + "px";
+  el.querySelector(".grp-h").addEventListener("click", function(){
+    el.classList.toggle("closed");
+    body.style.maxHeight = el.classList.contains("closed") ? "0px" : body.scrollHeight + "px";
+  });
+})(grps[gi]);
+
+/* 导航跳转 */
+function goTo(idx){
+  var el = document.getElementById("f-" + idx);
+  if (!el) return;
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+  if (!wide()) closeDrawer();
+}
+navEl.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".nav-i") : null;
+  if (btn) goTo(parseInt(btn.getAttribute("data-i"), 10));
+});
+
+/* 滚动高亮 + 右栏跟随 */
+var navBtns = navEl.querySelectorAll(".nav-i");
+var cur = -1;
+function setActive(idx){
+  if (idx === cur) return;
+  cur = idx;
+  for (var i=0;i<navBtns.length;i++){
+    var on = parseInt(navBtns[i].getAttribute("data-i"),10) === idx;
+    navBtns[i].classList.toggle("on", on);
+    if (on && !navBtns[i].classList.contains("hide")){
+      var host = navBtns[i].parentNode;
+      if (host && host.scrollHeight) host.style.maxHeight = host.scrollHeight + "px";
+    }
+  }
+  var docs = docEl.querySelectorAll(".fn");
+  for (var d=0; d<docs.length; d++) docs[d].classList.remove("hot");
+  var dEl = document.getElementById("f-"+idx); if (dEl) dEl.classList.add("hot");
+
+  var cards = codeEl.querySelectorAll(".cc");
+  for (var c=0; c<cards.length; c++) cards[c].classList.remove("hot");
+  var cEl = document.getElementById("c-"+idx);
+  if (cEl){
+    cEl.classList.add("hot");
+    if (desk()){
+      var delta = cEl.getBoundingClientRect().top - codeEl.getBoundingClientRect().top;
+      var top = codeEl.scrollTop + delta - 14;
+      try { codeEl.scrollTo({top: top, behavior: "smooth"}); }
+      catch (err) { codeEl.scrollTop = top; }
+    }
+  }
+}
+if (window.IntersectionObserver){
+  var targets = docEl.querySelectorAll(".fn");
+  var io = new IntersectionObserver(function(entries){
+    var best = null;
+    for (var i=0;i<entries.length;i++){
+      if (entries[i].isIntersecting && (!best || entries[i].boundingClientRect.top < best.boundingClientRect.top)) best = entries[i];
+    }
+    if (best) setActive(parseInt(best.target.id.slice(2), 10));
+  }, {rootMargin:"-8% 0px -70% 0px", threshold:0});
+  for (var t=0;t<targets.length;t++) io.observe(targets[t]);
+}
+
+/* 搜索 */
+document.getElementById("q").addEventListener("input", function(){
+  var v = this.value.trim().toLowerCase();
+  for (var i=0;i<grps.length;i++){
+    var g = grps[i], hit = 0;
+    var items = g.querySelectorAll(".nav-i");
+    for (var k=0;k<items.length;k++){
+      var ok = !v || items[k].textContent.toLowerCase().indexOf(v) >= 0;
+      items[k].classList.toggle("hide", !ok);
+      if (ok) hit++;
+    }
+    g.classList.toggle("closed", v !== "" ? hit === 0 : false);
+    var body = g.querySelector(".grp-body");
+    body.style.maxHeight = (v !== "" && hit > 0) ? "none" : (g.classList.contains("closed") ? "0px" : body.scrollHeight + "px");
+  }
+});
+
+/* 复制 */
+codeEl.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".copy") : null;
+  if (!btn) return;
+  var txt = btn.getAttribute("data-boot") ? BOOT : flat[parseInt(btn.getAttribute("data-c"),10)].e;
+  var done = function(){
+    btn.textContent = "已复制"; btn.classList.add("done");
+    setTimeout(function(){ btn.textContent = "复制"; btn.classList.remove("done"); }, 1400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallback(txt, done); });
+  } else { fallback(txt, done); }
+});
+function fallback(txt, cb){
+  var ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); cb(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+/* 主题 */
+var ICON_D = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z';
+var ICON_L = 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4';
+var root = document.documentElement;
+var tBtn = document.getElementById("themeBtn");
+function applyTheme(t){
+  root.setAttribute("data-theme", t);
+  document.getElementById("themeIcon").innerHTML =
+    '<path d="' + (t === "dark" ? ICON_D : ICON_L) + '"/>';
+  document.getElementById("themeTx").textContent = t === "dark" ? "浅色" : "深色";
+  try { localStorage.setItem("vapi-theme", t); } catch (e) {}
+}
+var saved = null;
+try { saved = localStorage.getItem("vapi-theme"); } catch (e) {}
+applyTheme(saved === "light" ? "light" : "dark");
+tBtn.addEventListener("click", function(){
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+
+/* 抽屉 */
+var sidebar = document.getElementById("sidebar");
+var scrim = document.getElementById("scrim");
+function openDrawer(){ sidebar.classList.add("open"); scrim.classList.add("on"); }
+function closeDrawer(){ sidebar.classList.remove("open"); scrim.classList.remove("on"); }
+document.getElementById("menuBtn").addEventListener("click", function(){
+  sidebar.classList.contains("open") ? closeDrawer() : openDrawer();
+});
+scrim.addEventListener("click", closeDrawer);
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,793 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM">
+      <Configuration>Release</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{57c8c867-38dc-407c-a8e6-24057410ade7}</ProjectGuid>
+    <RootNamespace>application</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Program</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LibraryPath>$(VC_LibraryPath_x86);$(WindowsSDK_LibraryPath_x86);D:\libarys\lib32;D:\libarys\lib32\MD</LibraryPath>
+    <IgnoreImportLibrary>true</IgnoreImportLibrary>
+    <IncludePath>$(ProjectDir);$(VC_IncludePath);$(WindowsSDK_IncludePath);D:\libarys\include\include;D:\libarys\include\SLikeNet-master\Source;D:\libarys\include\openssl_3.5.10;C:\Users\Admin\AppData\Local\Programs\Python\Python312\include;D:\libarys\include\zlib-1.3.1</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <IncludePath>$(ProjectDir);$(VC_IncludePath);$(WindowsSDK_IncludePath);D:\libarys\include\include;D:\libarys\include\SLikeNet-master\Source;D:\libarys\include\openssl_3.5.10;C:\Users\Admin\AppData\Local\Programs\Python\Python312\include;D:\libarys\include\zlib-1.3.1</IncludePath>
+    <LibraryPath>$(LibraryPath);D:\libarys\lib32d;D:\libarys\lib32d\MDd</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IncludePath>$(ProjectDir);$(IncludePath);include\include;include\SLikeNet-master\Source;include\openssl_3.5.10;C:\Users\Admin\AppData\Local\Programs\Python\Python312\include;include\zlib-1.3.1;include\websockets;include\pybind11;include\libdatachannel</IncludePath>
+    <LibraryPath>$(LibraryPath);MD</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_STATIC;PY_SSIZE_T_CLEAN;Py_ENABLE_SHARED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AdditionalIncludeDirectories>D:\libarys\include\zlib-1.3.1</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- /IGNORE:4099 = 静音「第三方预编译库未附带 PDB」，源码侧无法补出，无代码生成影响 -->
+      <AdditionalOptions>/IGNORE:4099 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);libssl_static.lib;libcrypto_static.lib;ws2_32.lib;crypt32.lib;advapi32.lib;user32.lib;gdi32.lib;jsoncpp_static.lib;SLikeNet_LibStatic_Debug_Win32.lib;python312.lib;ucrtd.lib;vcruntimed.lib;msvcrtd.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:\libarys\lib\zlib\x86\ZlibStatDebug</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;OPENSSL_STATIC;_RAKNET_LIB;PY_SSIZE_T_CLEAN;Py_ENABLE_SHARED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>false</ExceptionHandling>
+      <Optimization>MaxSpeed</Optimization>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- /IGNORE:4099 = 静音「第三方预编译库未附带 PDB」，源码侧无法补出，无代码生成影响 -->
+      <AdditionalOptions>/IGNORE:4099 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalLibraryDirectories>
+      </AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);libssl_static.lib;libcrypto_static.lib;ws2_32.lib;crypt32.lib;advapi32.lib;user32.lib;gdi32.lib;jsoncpp_static.lib;SLikeNet_LibStatic_Release_Win32.lib;python312.lib</AdditionalDependencies>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;PY_SSIZE_T_CLEAN;Py_ENABLE_SHARED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>Default</LanguageStandard>
+      <LanguageStandard_C>Default</LanguageStandard_C>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;PY_SSIZE_T_CLEAN;Py_ENABLE_SHARED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;OPENSSL_STATIC;_CRT_SECURE_NO_WARNINGS;RTC_STATIC;PY_SSIZE_T_CLEAN;Py_ENABLE_SHARED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <OmitFramePointers>true</OmitFramePointers>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalOptions>/FS /utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- /IGNORE:4099 = 静音「第三方预编译库未附带 PDB」，源码侧无法补出，无代码生成影响。
+           注意区别：LNK4098（4 个库按 /MT 编而工程 /MD）是真实的跨 CRT 隐患，**有意不掩盖**。 -->
+      <AdditionalOptions>/IGNORE:4099 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>libssl_static.lib;libcrypto_static.lib;Crypt32.lib;Ws2_32.lib;user32.lib;advapi32.lib;gdi32.lib;jsoncpp_static.lib;SLikeNet_LibStatic_Release_x64.lib;python312.lib;websockets_static.lib;NtUniSdkBase.lib;datachannel-static.lib;juice-static.lib;srtp2.lib;usrsctp.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <!-- 与兄弟配置 Release|Win32 / Release|x64 对齐：此前本块缺 <Optimization>，
+           而 MSVC 不设时的默认是 Disabled ⇒ Release|ARM 实际以**无优化**编译。 -->
+      <Optimization>MaxSpeed</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="application.cpp" />
+    <ClCompile Include="Core\CallbackManager.cpp" />
+    <ClCompile Include="Core\ClientInstance.cpp" />
+    <ClCompile Include="Core\ConfigLoader.cpp" />
+    <ClCompile Include="Core\LocalPlayer.cpp" />
+    <ClCompile Include="Core\Logger.cpp" />
+    <ClCompile Include="Core\LoginAuth.cpp" />
+    <ClCompile Include="Core\LoginSession.cpp" />
+    <ClCompile Include="Core\MCPFileSystem.cpp" />
+    <ClCompile Include="Core\CrashGuard.cpp" />
+    <ClCompile Include="Core\GameStartup.cpp" />
+    <ClCompile Include="Core\HostMain.cpp" />
+    <ClCompile Include="Core\McpPacker.cpp" />
+    <ClCompile Include="Core\PluginManager.cpp" />
+    <ClCompile Include="Core\MinecraftClientDataUtils.cpp" />
+    <ClCompile Include="Core\MPayDelegate.cpp" />
+    <ClCompile Include="Core\MPayWrapper.cpp" />
+    <ClCompile Include="Core\McpRpcHandler.cpp" />
+    <ClCompile Include="Core\NeoLib.cpp" />
+    <ClCompile Include="Core\NtUniSdkBase.cpp" />
+    <ClCompile Include="Core\OnlineReport.cpp" />
+    <ClCompile Include="Core\SkinConverter.cpp" />
+    <ClCompile Include="Core\StartupParams.cpp" />
+    <ClCompile Include="Core\StringSplitUtils.cpp" />
+    <ClCompile Include="Core\StructureRequestManager.cpp" />
+    <ClCompile Include="Core\VectorConsole.cpp" />
+    <ClCompile Include="Core\VectorUI.cpp" />
+    <ClCompile Include="Crypto\AES_CTR.cpp" />
+    <ClCompile Include="Crypto\aes_ecb_wrapper.cpp" />
+    <ClCompile Include="Crypto\AES_GCM.cpp" />
+    <ClCompile Include="Crypto\Base64Cpp.cpp" />
+    <ClCompile Include="Crypto\BinaryReader.cpp" />
+    <ClCompile Include="Crypto\BinaryWriter.cpp" />
+    <ClCompile Include="Crypto\chacha_wrapper.cpp" />
+    <ClCompile Include="Crypto\ChaChaX.cpp" />
+    <ClCompile Include="Crypto\EasyUtils.cpp" />
+    <ClCompile Include="Crypto\ECC.cpp" />
+    <ClCompile Include="Crypto\ECDSA.cpp" />
+    <ClCompile Include="Crypto\utility.cpp" />
+    <ClCompile Include="Crypto\WindowsEncodingConverter.cpp" />
+    <ClCompile Include="Crypto\ZlibCompress.cpp" />
+    <ClCompile Include="Crypto\ZlibStreamCompressor.cpp" />
+    <ClCompile Include="include\zlib-1.3.1\adler32.c" />
+    <ClCompile Include="include\zlib-1.3.1\compress.c" />
+    <ClCompile Include="include\zlib-1.3.1\crc32.c" />
+    <ClCompile Include="include\zlib-1.3.1\deflate.c" />
+    <ClCompile Include="include\zlib-1.3.1\infback.c" />
+    <ClCompile Include="include\zlib-1.3.1\inffast.c" />
+    <ClCompile Include="include\zlib-1.3.1\inflate.c" />
+    <ClCompile Include="include\zlib-1.3.1\inftrees.c" />
+    <ClCompile Include="include\zlib-1.3.1\trees.c" />
+    <ClCompile Include="include\zlib-1.3.1\uncompr.c" />
+    <ClCompile Include="include\zlib-1.3.1\zutil.c" />
+    <ClCompile Include="NBT\NbtIo.cpp" />
+    <ClCompile Include="NBT\Tag.cpp" />
+    <ClCompile Include="Network\ConnectInstance.cpp" />
+    <ClCompile Include="Network\TanLobby.cpp" />
+    <ClCompile Include="Network\TanApi.cpp" />
+    <ClCompile Include="Network\TanHost.cpp" />
+    <ClCompile Include="Network\TanBridgeTarget.cpp" />
+    <ClCompile Include="Network\TanHostConfig.cpp" />
+    <ClCompile Include="Network\TanHostControl.cpp" />
+    <ClCompile Include="Network\TanHostRuntime.cpp" />
+    <ClCompile Include="Network\TanHostServer.cpp" />
+    <ClCompile Include="Network\TanHostSessionCodec.cpp" />
+    <ClCompile Include="Network\TanRoom.cpp" />
+    <ClCompile Include="Network\httplib.cc" />
+    <ClCompile Include="Network\NetherNetConnectInstance.cpp" />
+    <ClCompile Include="Network\LinkStats.cpp" />
+    <ClCompile Include="Network\ServerPacketTrace.cpp" />
+    <ClCompile Include="Network\raknet_wrapper.cpp" />
+    <ClCompile Include="Network\SocketCallback.cpp" />
+    <ClCompile Include="Network\web_rtc_python_wrapper.cpp" />
+    <ClCompile Include="Network\websocket_wrapper.cpp" />
+    <ClCompile Include="Network\WebSocketClient.cpp" />
+    <ClCompile Include="Network\WebSocketVirtualWrapper.cpp" />
+    <!-- 与 CMake 的 LibWebSocketWrapper 等价：在 VS 工程内直接编译该源文件，
+         避免链接旧版预编译 LibWebSocketWrapper.lib（其 IWebSocketClient::Create
+         签名与当前头文件不一致，会 LNK2001）。 -->
+    <ClCompile Include="platform\LinuxWebSocketClient.cpp" />
+    <ClCompile Include="Packets\AddPlayer.cpp" />
+    <ClCompile Include="Packets\AvailableCommands.cpp" />
+    <ClCompile Include="Packets\BlockActorData.cpp" />
+    <ClCompile Include="Packets\BlockDataStore.cpp" />
+    <ClCompile Include="Packets\BlockNbtBuilder.cpp" />
+    <ClCompile Include="Packets\ChangeDimension.cpp" />
+    <ClCompile Include="Packets\ChunkRadiusUpdated.cpp" />
+    <ClCompile Include="Packets\ClientCacheStatus.cpp" />
+    <ClCompile Include="Packets\ClientToServerHandshake.cpp" />
+    <ClCompile Include="Packets\CommandBlockUpdate.cpp" />
+    <ClCompile Include="Core\CmdRelayText.cpp" />
+    <ClCompile Include="Python\py_cbrelay.cpp" />
+    <ClCompile Include="Packets\CommandOutput.cpp" />
+    <ClCompile Include="Packets\CommandRequest.cpp" />
+    <ClCompile Include="Packets\Disconnect.cpp" />
+    <ClCompile Include="Packets\EntityStateStore.cpp" />
+    <ClCompile Include="Packets\LecternUpdate.cpp" />
+    <ClCompile Include="Packets\LoginPacket.cpp" />
+    <ClCompile Include="Packets\MobEffect.cpp" />
+    <ClCompile Include="Packets\MovePlayer.cpp" />
+    <ClCompile Include="Packets\NeteaseJson.cpp" />
+    <ClCompile Include="Packets\PacketViolationWarning.cpp" />
+    <ClCompile Include="Packets\NetworkSettings.cpp" />
+    <ClCompile Include="Packets\PacketBase.cpp" />
+    <ClCompile Include="Packets\pkt_module.cpp" />
+    <ClCompile Include="Packets\PlayerAction.cpp" />
+    <ClCompile Include="Packets\PlayerAuthInput.cpp" />
+    <ClCompile Include="Packets\PlayerList.cpp" />
+    <ClCompile Include="Packets\PlayerToggleCrafterSlotRequest.cpp" />
+    <ClCompile Include="Packets\PlayStatus.cpp" />
+    <ClCompile Include="Packets\Transfer.cpp" />
+    <ClCompile Include="Packets\PyRpc.cpp" />
+    <ClCompile Include="Packets\RefreshEntitlements.cpp" />
+    <ClCompile Include="Packets\RemoveActor.cpp" />
+    <ClCompile Include="Packets\RequestAbility.cpp" />
+    <ClCompile Include="Packets\RequestChunkRadius.cpp" />
+    <ClCompile Include="Packets\RequestNetworkSettings.cpp" />
+    <ClCompile Include="Packets\ResourcePackClientResponse.cpp" />
+    <ClCompile Include="Packets\ResourcePacksInfo.cpp" />
+    <ClCompile Include="Packets\Respawn.cpp" />
+    <ClCompile Include="Packets\ServerboundLoadingScreen.cpp" />
+    <ClCompile Include="Packets\ServerToClientHandshake.cpp" />
+    <ClCompile Include="Packets\SetActorData.cpp" />
+    <ClCompile Include="Packets\SetTime.cpp" />
+    <ClCompile Include="Packets\SettingsCommand.cpp" />
+    <ClCompile Include="Packets\StartGame.cpp" />
+    <ClCompile Include="Packets\StructureBlockUpdate.cpp" />
+    <ClCompile Include="Packets\StructureTemplateDataRequest.cpp" />
+    <ClCompile Include="Packets\StructureTemplateDataResponse.cpp" />
+    <ClCompile Include="Packets\SubChunkClient.cpp" />
+    <ClCompile Include="Packets\Text.cpp" />
+    <ClCompile Include="Packets\TickSync.cpp" />
+    <ClCompile Include="Packets\UpdateAttributes.cpp" />
+    <ClCompile Include="Python\ClientInstancePythonWrapper.cpp" />
+    <ClCompile Include="Python\engine.cpp" />
+    <ClCompile Include="Python\engine_command.cpp" />
+    <ClCompile Include="Python\engine_container.cpp" />
+    <ClCompile Include="Python\engine_movement.cpp" />
+    <ClCompile Include="Python\engine_query.cpp" />
+    <ClCompile Include="Python\engine_wrapper.cpp" />
+    <ClCompile Include="Python\fopmodule.cpp" />
+    <ClCompile Include="Python\mod_log.cpp" />
+    <ClCompile Include="Python\py_json_bridge.cpp" />
+    <ClCompile Include="Python\py_neolib.cpp" />
+    <ClCompile Include="Python\py_prism.cpp" />
+    <ClCompile Include="Python\py_prism_game.cpp" />
+    <ClCompile Include="Python\py_tooldelta.cpp" />
+    <ClCompile Include="Python\py_tooldelta_frame.cpp" />
+    <ClCompile Include="Python\py_tooldelta_game_utils.cpp" />
+    <ClCompile Include="Python\py_tooldelta_native.cpp" />
+    <ClCompile Include="Python\py_tooldelta_shared.cpp" />
+    <ClCompile Include="Python\PyEventHandler.cpp" />
+    <ClCompile Include="Python\PyHttpLibWrapper.cpp" />
+    <ClCompile Include="Python\PythonEasyUtilsWrapper.cpp" />
+    <ClCompile Include="Python\PythonToolsWrapper.cpp" />
+    <ClCompile Include="Python\PythonRuntime.cpp" />
+    <ClCompile Include="Python\python_compat_bundle.cpp" />
+    <ClCompile Include="Python\PythonUtils.cpp" />
+    <ClCompile Include="Python\PythonWrapperCallback.cpp" />
+    <ClCompile Include="Python\setting.cpp" />
+    <ClCompile Include="Python\TanGame.cpp" />
+    <ClCompile Include="PythonAPI\ErrorPython.cpp" />
+    <ClCompile Include="PythonAPI\GameStatePython.cpp" />
+    <ClCompile Include="PythonAPI\NbtPython.cpp" />
+    <ClCompile Include="PythonAPI\PacketPython.cpp" />
+    <ClCompile Include="PythonAPI\StructuredProtocol.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AddPlayer.h" />
+    <ClInclude Include="AES_CTR.h" />
+    <ClInclude Include="BlockNbtBuilder.h" />
+    <ClInclude Include="ClientStatePackets.h" />
+    <ClInclude Include="ActorDataStore.h" />
+    <ClInclude Include="EntityMetadata.h" />
+    <ClInclude Include="SetActorData.h" />
+    <ClInclude Include="InventoryTransaction.h" />
+    <ClInclude Include="NetworkNbtReader.h" />
+    <ClInclude Include="SubChunkCodec.h" />
+    <ClInclude Include="aes_ecb_wrapper.h" />
+    <ClInclude Include="AES_GCM.h" />
+    <ClInclude Include="AvailableCommands.h" />
+    <ClInclude Include="Base64Cpp.h" />
+    <ClInclude Include="BinaryReader.h" />
+    <ClInclude Include="BinaryWriter.h" />
+    <ClInclude Include="BlockActorData.h" />
+    <ClInclude Include="BlockDataStore.h" />
+    <ClInclude Include="BlockRegistry.h" />
+    <ClInclude Include="CallbackManager.h" />
+    <ClInclude Include="chacha_wrapper.h" />
+    <ClInclude Include="ChaChaX.h" />
+    <ClInclude Include="ChangeDimension.h" />
+    <ClInclude Include="ChunkRadiusUpdated.h" />
+    <ClInclude Include="ClientCacheStatus.h" />
+    <ClInclude Include="ClientInstance.h" />
+    <ClInclude Include="ClientInstancePythonWrapper.h" />
+    <ClInclude Include="ClientToServerHandshake.h" />
+    <ClInclude Include="CommandBlockUpdate.h" />
+    <ClInclude Include="CommandOutput.h" />
+    <ClInclude Include="CommandRequest.h" />
+    <ClInclude Include="ConfigLoader.h" />
+    <ClInclude Include="ConnectInstance.h" />
+    <ClInclude Include="ContainerOpen.h" />
+    <ClInclude Include="Core\CallbackManager.h" />
+    <ClInclude Include="Core\ClientInstance.h" />
+    <ClInclude Include="Core\ConfigLoader.h" />
+    <ClInclude Include="Core\FileUtils.h" />
+    <ClInclude Include="Core\ida_macros.h" />
+    <ClInclude Include="Core\LocalPlayer.h" />
+    <ClInclude Include="Core\Logger.h" />
+    <ClInclude Include="Core\LoginAuth.h" />
+    <ClInclude Include="Core\LoginSession.h" />
+    <ClInclude Include="Core\MCPFileSystem.h" />
+    <ClInclude Include="Core\CrashGuard.h" />
+    <ClInclude Include="Core\GameStartup.h" />
+    <ClInclude Include="Core\GilGuard.h" />
+    <ClInclude Include="Core\ImplSwitch.h" />
+    <ClInclude Include="Core\LogLevelLogic.h" />
+    <ClInclude Include="Core\LogSanitize.h" />
+    <ClInclude Include="Core\EventPresenceLogic.h" />
+    <ClInclude Include="Core\HostMain.h" />
+    <ClInclude Include="Core\McpPacker.h" />
+    <ClInclude Include="Core\PluginManager.h" />
+    <ClInclude Include="Core\MCPHash.h" />
+    <ClInclude Include="Core\MinecraftClientDataUtils.h" />
+    <ClInclude Include="Core\MPayDelegate.h" />
+    <ClInclude Include="Core\MPayWrapper.h" />
+    <ClInclude Include="Core\McpRpcHandler.h" />
+    <ClInclude Include="Core\RpcSend.h" />
+    <ClInclude Include="Core\TimeUtils.h" />
+    <ClInclude Include="Core\McpRpcLogic.h" />
+    <ClInclude Include="Core\MsgPackCompat.h" />
+    <ClInclude Include="Core\NeoLib.h" />
+    <ClInclude Include="Core\NtUniSdkBase.h" />
+    <ClInclude Include="Core\OnlineReport.h" />
+    <ClInclude Include="Core\SkinConverter.h" />
+    <ClInclude Include="Core\StartupParams.h" />
+    <ClInclude Include="Core\stb_image.h" />
+    <ClInclude Include="Core\stb_image_write.h" />
+    <ClInclude Include="Core\StringSplitUtils.h" />
+    <ClInclude Include="Core\StructureRequestManager.h" />
+    <ClInclude Include="Core\sysdep.h" />
+    <ClInclude Include="Core\VectorConsole.h" />
+    <ClInclude Include="Core\VectorUI.h" />
+    <ClInclude Include="Crypto\AES_CTR.h" />
+    <ClInclude Include="Crypto\aes_ecb_wrapper.h" />
+    <ClInclude Include="Crypto\AES_GCM.h" />
+    <ClInclude Include="Crypto\Base64Cpp.h" />
+    <ClInclude Include="Crypto\BinaryReader.h" />
+    <ClInclude Include="Crypto\BinaryWriter.h" />
+    <ClInclude Include="Crypto\chacha_wrapper.h" />
+    <ClInclude Include="Crypto\ChaChaX.h" />
+    <ClInclude Include="Crypto\EasyUtils.h" />
+    <ClInclude Include="Crypto\ECC.h" />
+    <ClInclude Include="Crypto\ECDSA.h" />
+    <ClInclude Include="Crypto\EndianUtils.h" />
+    <ClInclude Include="Crypto\Sha256Utils.h" />
+    <ClInclude Include="Crypto\utility.h" />
+    <ClInclude Include="Crypto\WindowsEncodingConverter.h" />
+    <ClInclude Include="Crypto\PacketCompression.h" />
+    <ClInclude Include="Crypto\RC4.h" />
+    <ClInclude Include="Crypto\Rotor.h" />
+    <ClInclude Include="Crypto\ZlibCompress.h" />
+    <ClInclude Include="Crypto\ZlibStreamCompressor.h" />
+    <ClInclude Include="ctypes.h" />
+    <ClInclude Include="Disconnect.h" />
+    <ClInclude Include="EasyUtils.h" />
+    <ClInclude Include="ECC.h" />
+    <ClInclude Include="ECDSA.h" />
+    <ClInclude Include="engine.h" />
+    <ClInclude Include="engine_wrapper.h" />
+    <ClInclude Include="EntityStateStore.h" />
+    <ClInclude Include="ErrorPython.h" />
+    <ClInclude Include="EventWorkerPool.h" />
+    <ClInclude Include="FileUtils.h" />
+    <ClInclude Include="fopmodule.h" />
+    <ClInclude Include="httplib.h" />
+    <ClInclude Include="ida_macros.h" />
+    <ClInclude Include="InventoryContent.h" />
+    <ClInclude Include="ItemStackRequest.h" />
+    <ClInclude Include="ItemStackResponse.h" />
+    <ClInclude Include="LecternUpdate.h" />
+    <ClInclude Include="LocalPlayer.h" />
+    <ClInclude Include="Logger.h" />
+    <ClInclude Include="LoginAuth.h" />
+    <ClInclude Include="LoginPacket.h" />
+    <ClInclude Include="LoginSession.h" />
+    <ClInclude Include="MCPFileSystem.h" />
+    <ClInclude Include="MCPHash.h" />
+    <ClInclude Include="MinecraftClientDataUtils.h" />
+    <ClInclude Include="MobEffect.h" />
+    <ClInclude Include="mod_log.h" />
+    <ClInclude Include="MovePlayer.h" />
+    <ClInclude Include="MPayDelegate.h" />
+    <ClInclude Include="MPayWrapper.h" />
+    <ClInclude Include="MsgPackCompat.h" />
+    <ClInclude Include="HostMain.h" />
+    <ClInclude Include="CrashGuard.h" />
+    <ClInclude Include="ImplSwitch.h" />
+    <ClInclude Include="LogLevelLogic.h" />
+    <ClInclude Include="EventPresenceLogic.h" />
+    <ClInclude Include="NBT\NbtIo.h" />
+    <ClInclude Include="NBT\Tag.h" />
+    <ClInclude Include="NbtIo.h" />
+    <ClInclude Include="NbtPython.h" />
+    <ClInclude Include="NeoLib.h" />
+    <ClInclude Include="NeteaseJson.h" />
+    <ClInclude Include="NetherNetConnectInstance.h" />
+    <ClInclude Include="Network\ConnectInstance.h" />
+    <ClInclude Include="Network\TanLobby.h" />
+    <ClInclude Include="Network\TanHost.h" />
+    <ClInclude Include="Network\TanBridgeTarget.h" />
+    <ClInclude Include="Network\TanHostConfig.h" />
+    <ClInclude Include="Network\TanHostControl.h" />
+    <ClInclude Include="Network\TanHostGuest.h" />
+    <ClInclude Include="Network\TanHostRuntime.h" />
+    <ClInclude Include="Network\TanHostServer.h" />
+    <ClInclude Include="Network\TanHostSessionCodec.h" />
+    <ClInclude Include="Network\TanHostUtil.h" />
+    <ClInclude Include="Network\TanRoom.h" />
+    <ClInclude Include="Network\TanCodec.h" />
+    <ClInclude Include="Network\TanApi.h" />
+    <ClInclude Include="Network\httplib.h" />
+    <ClInclude Include="Network\NetherNetConnectInstance.h" />
+    <ClInclude Include="Network\LinkStats.h" />
+    <ClInclude Include="Network\ServerPacketTrace.h" />
+    <ClInclude Include="Network\raknet_wrapper.h" />
+    <ClInclude Include="Network\socket_static.h" />
+    <ClInclude Include="Network\SocketCallback.h" />
+    <ClInclude Include="Network\web_rtc_python_wrapper.h" />
+    <ClInclude Include="Network\websocket_wrapper.h" />
+    <ClInclude Include="Network\WebSocketClient.h" />
+    <ClInclude Include="Network\WebSocketVirtualWrapper.h" />
+    <ClInclude Include="NetworkChunkPublisherUpdate.h" />
+    <ClInclude Include="LinkStats.h" />
+    <ClInclude Include="ServerPacketTrace.h" />
+    <ClInclude Include="NetworkSettings.h" />
+    <ClInclude Include="NtUniSdkBase.h" />
+    <ClInclude Include="PacketBase.h" />
+    <ClInclude Include="PacketBuffer.h" />
+    <ClInclude Include="PacketCommon.h" />
+    <ClInclude Include="PlayerToggleCrafterSlotRequest.h" />
+    <ClInclude Include="Packets\AddPlayer.h" />
+    <ClInclude Include="Packets\AddPlayerTail.h" />
+    <ClInclude Include="Packets\AvailableCommands.h" />
+    <ClInclude Include="Packets\BlockActorData.h" />
+    <ClInclude Include="Packets\BlockDataStore.h" />
+    <ClInclude Include="Packets\BlockNbtBuilder.h" />
+    <ClInclude Include="Packets\BlockRegistry.h" />
+    <ClInclude Include="Packets\ChangeDimension.h" />
+    <ClInclude Include="Packets\ChunkRadiusUpdated.h" />
+    <ClInclude Include="Packets\ClientCacheStatus.h" />
+    <ClInclude Include="Packets\ClientStatePackets.h" />
+    <ClInclude Include="Packets\ClientToServerHandshake.h" />
+    <ClInclude Include="Packets\CommandBlockUpdate.h" />
+    <ClInclude Include="Packets\CommandOutput.h" />
+    <ClInclude Include="Packets\CommandRequest.h" />
+    <ClInclude Include="ContainerClose.h" />
+    <ClInclude Include="Packets\ContainerClose.h" />
+    <ClInclude Include="Packets\ContainerOpen.h" />
+    <ClInclude Include="Packets\Disconnect.h" />
+    <ClInclude Include="Packets\EntityMetadata.h" />
+    <ClInclude Include="Packets\EntityStateStore.h" />
+    <ClInclude Include="Packets\InventoryContent.h" />
+    <ClInclude Include="Packets\InventoryTransaction.h" />
+    <ClInclude Include="InventorySlot.h" />
+    <ClInclude Include="Packets\InventorySlot.h" />
+    <ClInclude Include="InventoryTransactionNormal.h" />
+    <ClInclude Include="Packets\InventoryTransactionNormal.h" />
+    <ClInclude Include="Packets\ItemStackRequest.h" />
+    <ClInclude Include="Packets\ItemStackResponse.h" />
+    <ClInclude Include="Packets\LecternUpdate.h" />
+    <ClInclude Include="Packets\LoginPacket.h" />
+    <ClInclude Include="Packets\MobEffect.h" />
+    <ClInclude Include="Packets\MobEquipment.h" />
+    <ClInclude Include="Packets\MovePlayer.h" />
+    <ClInclude Include="Packets\NeteaseJson.h" />
+    <ClInclude Include="Packets\NetworkChunkPublisherUpdate.h" />
+    <ClInclude Include="Packets\NetworkNbtReader.h" />
+    <ClInclude Include="Packets\NetworkSettings.h" />
+    <ClInclude Include="Packets\PacketBase.h" />
+    <ClInclude Include="Packets\PacketBuffer.h" />
+    <ClInclude Include="Packets\PacketCommon.h" />
+    <ClInclude Include="Packets\ProtocolWrite.h" />
+    <ClInclude Include="Packets\SubChunkCodec.h" />
+    <ClInclude Include="Packets\pkt_module.h" />
+    <ClInclude Include="Packets\PlayerHotBar.h" />
+    <ClInclude Include="Packets\PlayerAction.h" />
+    <ClInclude Include="Packets\PlayerAuthInput.h" />
+    <ClInclude Include="Packets\PlayerList.h" />
+    <ClInclude Include="Packets\PlayerListPacket.h" />
+    <ClInclude Include="Packets\PlayerToggleCrafterSlotRequest.h" />
+    <ClInclude Include="Packets\PlayStatus.h" />
+    <ClInclude Include="Packets\Transfer.h" />
+    <ClInclude Include="Packets\ProtocolRead.h" />
+    <ClInclude Include="Packets\PyRpc.h" />
+    <ClInclude Include="Packets\RefreshEntitlements.h" />
+    <ClInclude Include="Packets\RemoveActor.h" />
+    <ClInclude Include="Packets\RequestAbility.h" />
+    <ClInclude Include="Packets\RequestChunkRadius.h" />
+    <ClInclude Include="Packets\RequestNetworkSettings.h" />
+    <ClInclude Include="Packets\ResourcePackClientResponse.h" />
+    <ClInclude Include="Packets\ResourcePacksInfo.h" />
+    <ClInclude Include="Packets\Respawn.h" />
+    <ClInclude Include="Packets\ServerboundLoadingScreen.h" />
+    <ClInclude Include="Packets\ServerToClientHandshake.h" />
+    <ClInclude Include="Packets\ActorDataStore.h" />
+    <ClInclude Include="Packets\SetActorData.h" />
+    <ClInclude Include="Packets\SetCommandsEnabled.h" />
+    <ClInclude Include="Packets\SetDifficulty.h" />
+    <ClInclude Include="Packets\SetLocalPlayerAsInitialised.h" />
+    <ClInclude Include="Packets\SetPlayerGameType.h" />
+    <ClInclude Include="Packets\SetSpawnPosition.h" />
+    <ClInclude Include="Packets\SetTime.h" />
+    <ClInclude Include="Packets\SettingsCommand.h" />
+    <ClInclude Include="Packets\StartGame.h" />
+    <ClInclude Include="Packets\StructureBlockUpdate.h" />
+    <ClInclude Include="Packets\StructureSettings.h" />
+    <ClInclude Include="Packets\StructureTemplateDataRequest.h" />
+    <ClInclude Include="Packets\StructureTemplateDataResponse.h" />
+    <ClInclude Include="Packets\SubChunkClient.h" />
+    <ClInclude Include="Packets\Text.h" />
+    <ClInclude Include="Packets\TickSync.h" />
+    <ClInclude Include="Packets\UpdateAbilities.h" />
+    <ClInclude Include="Packets\UpdateAttributes.h" />
+    <ClInclude Include="UpdateBlock.h" />
+    <ClInclude Include="Packets\UpdateBlock.h" />
+    <ClInclude Include="Packets\UpdateSubChunkBlocks.h" />
+    <ClInclude Include="pkt_module.h" />
+    <ClInclude Include="platform\PlatformCompat.h" />
+    <ClInclude Include="platform\PlatformThread.h" />
+    <ClInclude Include="PlatformCompat.h" />
+    <ClInclude Include="PlayerHotBar.h" />
+    <ClInclude Include="PlayerAction.h" />
+    <ClInclude Include="PlayerAuthInput.h" />
+    <ClInclude Include="PlayerList.h" />
+    <ClInclude Include="PlayerListPacket.h" />
+    <ClInclude Include="PlayStatus.h" />
+    <ClInclude Include="ProtocolRead.h" />
+    <ClInclude Include="Py3Compat.h" />
+    <ClInclude Include="py_json_bridge.h" />
+    <ClInclude Include="py_neolib.h" />
+    <ClInclude Include="py_prism.h" />
+    <ClInclude Include="py_tooldelta.h" />
+    <ClInclude Include="py_tooldelta_ai_resp.h" />
+    <ClInclude Include="py_tooldelta_shared.h" />
+    <ClInclude Include="PyEventHandler.h" />
+    <ClInclude Include="PyHttpLibWrapper.h" />
+    <ClInclude Include="PyRpc.h" />
+    <ClInclude Include="Python\ClientInstancePythonWrapper.h" />
+    <ClInclude Include="Python\ctypes.h" />
+    <ClInclude Include="Python\engine.h" />
+    <ClInclude Include="Python\engine_internal.h" />
+    <ClInclude Include="Python\engine_module_parts.h" />
+    <ClInclude Include="Python\engine_wrapper.h" />
+    <ClInclude Include="Python\EventWorkerPool.h" />
+    <ClInclude Include="Python\TimeoutWatchService.h" />
+    <ClInclude Include="Python\fopmodule.h" />
+    <ClInclude Include="Python\mod_log.h" />
+    <ClInclude Include="Python\Py3Compat.h" />
+    <ClInclude Include="Python\py_json_bridge.h" />
+    <ClInclude Include="Python\py_neolib.h" />
+    <ClInclude Include="Python\py_prism.h" />
+    <ClInclude Include="Python\py_tooldelta.h" />
+    <ClInclude Include="Python\py_tooldelta_ai_resp.h" />
+    <ClInclude Include="Python\py_tooldelta_shared.h" />
+    <ClInclude Include="Python\PyEventHandler.h" />
+    <ClInclude Include="Python\PyHttpLibWrapper.h" />
+    <ClInclude Include="PyProtocolReplay.h" />
+    <ClInclude Include="Python\PyProtocolReplay.h" />
+    <ClInclude Include="Python\PythonEasyUtilsWrapper.h" />
+    <ClInclude Include="Python\PythonRuntime.h" />
+    <ClInclude Include="Python\PythonUtils.h" />
+    <ClInclude Include="Python\PythonWrapperCallback.h" />
+    <ClInclude Include="Python\setting.h" />
+    <ClInclude Include="Python\TanGame.h" />
+    <ClInclude Include="PythonApi.h" />
+    <ClInclude Include="PythonAPI\ErrorPython.h" />
+    <ClInclude Include="PythonAPI\NbtPython.h" />
+    <ClInclude Include="PythonAPI\PythonApi.h" />
+    <ClInclude Include="PythonAPI\StructuredProtocol.h" />
+    <ClInclude Include="PythonEasyUtilsWrapper.h" />
+    <ClInclude Include="PythonRuntime.h" />
+    <ClInclude Include="PythonUtils.h" />
+    <ClInclude Include="PythonWrapperCallback.h" />
+    <ClInclude Include="raknet_wrapper.h" />
+    <ClInclude Include="RC4.h" />
+    <ClInclude Include="Rotor.h" />
+    <ClInclude Include="RefreshEntitlements.h" />
+    <ClInclude Include="RemoveActor.h" />
+    <ClInclude Include="RequestAbility.h" />
+    <ClInclude Include="RequestChunkRadius.h" />
+    <ClInclude Include="RequestNetworkSettings.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="ResourcePackClientResponse.h" />
+    <ClInclude Include="ResourcePacksInfo.h" />
+    <ClInclude Include="Respawn.h" />
+    <ClInclude Include="ServerboundLoadingScreen.h" />
+    <ClInclude Include="ServerToClientHandshake.h" />
+    <ClInclude Include="SetCommandsEnabled.h" />
+    <ClInclude Include="SetDifficulty.h" />
+    <ClInclude Include="SetLocalPlayerAsInitialised.h" />
+    <ClInclude Include="SetPlayerGameType.h" />
+    <ClInclude Include="SetSpawnPosition.h" />
+    <ClInclude Include="SetTime.h" />
+    <ClInclude Include="setting.h" />
+    <ClInclude Include="SettingsCommand.h" />
+    <ClInclude Include="Sha256Utils.h" />
+    <ClInclude Include="SkinConverter.h" />
+    <ClInclude Include="socket_static.h" />
+    <ClInclude Include="SocketCallback.h" />
+    <ClInclude Include="StartGame.h" />
+    <ClInclude Include="StartupParams.h" />
+    <ClInclude Include="stb_image.h" />
+    <ClInclude Include="stb_image_write.h" />
+    <ClInclude Include="StringSplitUtils.h" />
+    <ClInclude Include="StructureBlockUpdate.h" />
+    <ClInclude Include="StructureSettings.h" />
+    <ClInclude Include="StructureRequestManager.h" />
+    <ClInclude Include="StructureTemplateDataRequest.h" />
+    <ClInclude Include="StructureTemplateDataResponse.h" />
+    <ClInclude Include="StructuredProtocol.h" />
+    <ClInclude Include="SubChunkClient.h" />
+    <ClInclude Include="sysdep.h" />
+    <ClInclude Include="Tag.h" />
+    <ClInclude Include="TanGame.h" />
+    <ClInclude Include="Text.h" />
+    <ClInclude Include="TickSync.h" />
+    <ClInclude Include="UpdateAbilities.h" />
+    <ClInclude Include="UpdateAttributes.h" />
+    <ClInclude Include="utility.h" />
+    <ClInclude Include="VectorConsole.h" />
+    <ClInclude Include="VectorUI.h" />
+    <ClInclude Include="web_rtc_python_wrapper.h" />
+    <ClInclude Include="websocket_wrapper.h" />
+    <ClInclude Include="PacketCompression.h" />
+    <ClInclude Include="WebSocketClient.h" />
+    <ClInclude Include="WebSocketVirtualWrapper.h" />
+    <ClInclude Include="WindowsEncodingConverter.h" />
+    <ClInclude Include="ZlibCompress.h" />
+    <ClInclude Include="ZlibStreamCompressor.h" />
+    <ClInclude Include="Core\CmdRelayText.h" />
+    <ClInclude Include="Core\PathUtf8.h" />
+    <ClInclude Include="Network\TanPeer.h" />
+    <ClInclude Include="Packets\PacketViolationWarning.h" />
+    <ClInclude Include="Python\py_cbrelay.h" />
+    <ClInclude Include="Crypto\BitRotate.h" />
+    <ClInclude Include="Crypto\VarInt.h" />
+    <ClInclude Include="Platform\PlatformCompat.h" />
+    <ClInclude Include="Platform\PlatformThread.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Program.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

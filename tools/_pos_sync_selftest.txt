@@ -1,0 +1,8 @@
+  PASS  修复前的缺陷形状（只写本地、不回推、不同步存储）                       FAIL=2(want 2)
+  PASS  修复后的形状（两套存储 + 回推）                              FAIL=0(want 0)
+  PASS  白名单函数（服务端发起，不回推）                               FAIL=0(want 0)
+  PASS  只写 NeoLib 存储（单向更新）                             FAIL=1(want 1)
+  PASS  空文件（不应产生任何 FAIL，但地板必须拦住它）                      FAIL=0(want 0)
+  PASS  注释里的假命中（必须剥掉）                                  FAIL=0(want 0)
+  PASS  地板值能拦住「什么都没扫到」                                 write=0 push=0 -> 地板命中=True
+自检：7/7 通过

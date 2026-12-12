@@ -1,0 +1,36 @@
+==============================================================================
+PlayerAuthInput 线格式对照实验（negative controls）
+帧来源: tools/_fly_wire_report.txt（12 个用例）
+==============================================================================
+
+[C0] LEB128 编码器自校验（回编 input_data 原值，必须与 C++ 输出逐字节相同）
+    OK   pai_all_used_bits                              | orig=cbfe8cc0818403 reenc=cbfe8cc0818403 val=13331981352779
+    OK   pai_bit43_only                                 | orig=80808080808002 reenc=80808080808002 val=8796093022208
+    OK   pai_fly_hover_down                             | orig=82808880808001 reenc=82808880808001 val=4398046642178
+    OK   pai_fly_hover_up                               | orig=c1808480808001 reenc=c1808480808001 val=4398046576705
+    OK   pai_fly_move_forward_right_up                  | orig=80c88480808001 reenc=80c88480808001 val=4398046585856
+    OK   pai_gesture_start_step1                        | orig=c8808080808001 reenc=c8808080808001 val=4398046511176
+    OK   pai_gesture_stop_step1                         | orig=c8808080808002 reenc=c8808080808002 val=8796093022280
+    OK   pai_ground_jump                                | orig=48 reenc=48 val=72
+    OK   pai_ground_sneak                               | orig=80868040 reenc=80868040 val=134218496
+    OK   pai_handled_teleport_bit37                     | orig=808080808004 reenc=808080808004 val=137438953472
+    OK   pai_inputdata_empty                            | orig=00 reenc=00 val=0
+    OK   pai_sneak_release                              | orig=8080808001 reenc=8080808001 val=268435456
+
+[C1] 判据敏感性：只按 vanilla 表校验（--no-ext 等价），应报布局不匹配
+    OK   12 个用例全部应在 netease_unknown3 处错位、剩 13 字节        | leftovers=['13']
+
+[C2] 截断 1 字节：必须 FAIL
+    OK   去掉末尾 1 字节                                      | 解码失败: 越界：需要 1 字节，仅剩 0
+
+[C3] 追加 1 字节：必须 FAIL
+    OK   末尾追加 1 字节                                      | 解码后仍剩 1 字节（字段布局不匹配）
+
+[C4] 位号可区分性：bit43(stop_flying) -> bit44(received_server_data)
+    OK   布局仍合法，但位名必须变成 received_server_data             | ok=True 含received_server_data=True 含stop_flying=False
+
+[C5] 点号 switch 生效性：置 bit45(client_predicted_vehicle) 必须 FAIL
+    OK   置 bit45 打开 client_predicted_vehicle 条件块        | 解码失败: 越界：需要 4 字节，仅剩 2
+
+------------------------------------------------------------------------------
+对照结果：17/17 通过

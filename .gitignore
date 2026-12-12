@@ -1,0 +1,53 @@
+# ---- 构建产物 ----
+/build/
+/build_cxx23/
+/build_cxx23_stale_3510/
+/x64/
+/application/x64/
+/application/out/
+/application/Program/
+/application/.vs/
+/.vs/
+/dist/
+
+*.exe
+*.dll
+*.lib
+*.pdb
+*.obj
+*.ilk
+*.exp
+*.idb
+*.iobj
+*.ipdb
+*.res
+*.tlog
+*.log
+
+# ---- 第三方（体积大，不入库；需要构建时自行放置）----
+/third_party/
+/application/include/SLikeNet-master/
+
+# ---- 文档（只在本地保留，不入库）----
+*.md
+!/README.md
+
+# ---- 运行期状态 / 本地文件 ----
+/plugin_data/
+/plugin_configs/
+/.workbuddy/
+/.trae/
+/.trae-html-share-packages/
+/.screenshots/
+_comment_backup/
+server_packets.log
+tan_lobby.status
+LOG_CMDGUID
+nul
+
+# ---- 审计脚本生成的报告（本地工作产物，不入库）----
+tools/_*_report.txt
+
+# ---- Python 字节码缓存（不入库）----
+__pycache__/
+*.pyc

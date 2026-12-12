@@ -1,0 +1,9 @@
+{
+  "author": "Vector",
+  "version": "1.0.0",
+  "description": "本地网页控制台：执行控制台命令 / 游戏命令并查看日志",
+  "limit_launcher": null,
+  "pre-plugins": {},
+  "plugin-type": "classic",
+  "plugin-id": "网页控制台命令"
+}
